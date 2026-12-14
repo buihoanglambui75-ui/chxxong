@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap">
 <style>
 :root{
   color-scheme: dark;
@@ -242,15 +243,184 @@ body::after{
     @keyframes twinkle{0%{opacity:.4}100%{opacity:1}}
     @media (prefers-reduced-motion:reduce){.fly-wrap,.fly-wrap.go{display:none!important}}
 
-    /* ===== Nhà chuồng tuần lộc ===== */
+    /* ===== Nhà chuồng tuần lộc bên trái ===== */
     .barn-reindeer-head{transform-origin:340px 365px;animation:reindeer-nod 3.4s ease-in-out infinite alternate}
-    /* đèn treo: tâm xoay là điểm móc treo (gốc toạ độ của nhóm trong, nhóm ngoài đã dịch tới vị trí 340,258) */
-    .barn-lantern{transform-origin:0px 0px;animation:lantern-sway 3.2s ease-in-out infinite alternate}
+    /* Sửa lỗi đèn treo: animation CSS trước đây ghi đè thuộc tính transform="translate(...)" nên đèn bị bật ra khỏi vị trí.
+       Giờ đèn nằm trong một nhóm bọc ngoài chịu trách nhiệm định vị, còn nhóm bên trong chỉ đung đưa quanh điểm móc (0,0). */
+    .barn-lantern{transform-origin:0 0;animation:lantern-sway 3.2s ease-in-out infinite alternate}
     .warm-glow{animation:glow-pulse 2.8s ease-in-out infinite alternate}
     @keyframes reindeer-nod{0%{transform:rotate(-2.5deg) translateY(0)}100%{transform:rotate(3deg) translateY(-3px)}}
     @keyframes lantern-sway{0%{transform:rotate(-4.5deg)}100%{transform:rotate(4.5deg)}}
     @keyframes glow-pulse{0%{opacity:.85}100%{opacity:1}}
     @media (prefers-reduced-motion:reduce){.barn-reindeer-head,.barn-lantern,.warm-glow{animation:none}}
+
+    /* ===== Người tuyết đứng cạnh tháp chuông ===== */
+    .snowman-upper{transform-origin:230px 385px;animation:gentle-rock 4.6s ease-in-out infinite alternate}
+    .twig-left{transform-origin:182px 326px;animation:twig-wave 3.4s ease-in-out infinite alternate}
+    .twig-right{transform-origin:278px 326px;animation:twig-sway 3.8s ease-in-out infinite alternate}
+    .scarf-tail{transform-origin:202px 282px;animation:scarf-flutter 2.8s ease-in-out infinite alternate}
+    @keyframes gentle-rock{0%{transform:rotate(-1.5deg)}100%{transform:rotate(1.8deg)}}
+    @keyframes twig-wave{0%{transform:rotate(-4deg)}100%{transform:rotate(6deg)}}
+    @keyframes twig-sway{0%{transform:rotate(3deg)}100%{transform:rotate(-4deg)}}
+    @keyframes scarf-flutter{0%{transform:rotate(-2deg)}100%{transform:rotate(4.5deg)}}
+    @media (prefers-reduced-motion:reduce){.snowman-upper,.twig-left,.twig-right,.scarf-tail{animation:none}}
+
+    /* ===== Tuần lộc đứng cạnh nhà chuồng ===== */
+    /* Sửa lỗi đầu: nhóm đầu vừa có transform="translate(374,174)" vừa có animation CSS dùng transform,
+       animation ghi đè phần translate nên đầu bị bật ra khỏi cổ (về góc 0,0). Giờ nhóm ngoài định vị,
+       nhóm trong (reindeer-head-idle) chỉ gật gù quanh khớp cổ; toạ độ khớp cổ tính theo hệ toạ độ của đầu. */
+    .reindeer-head-idle{transform-origin:-9px 41px;animation:head-breathe 3.2s ease-in-out infinite alternate}
+    .reindeer-ear{transform-origin:-16px -14px;animation:ear-twitch 4s ease-in-out infinite}
+    .reindeer-tail{transform-origin:205px 258px;animation:tail-wag 2.4s ease-in-out infinite alternate}
+    .collar-bell{transform-origin:374px 248px;animation:bell-swing 2.8s ease-in-out infinite alternate}
+    @keyframes head-breathe{0%{transform:rotate(-1.5deg) translateY(0)}100%{transform:rotate(2deg) translateY(-2px)}}
+    @keyframes ear-twitch{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}94%{transform:rotate(4deg)}}
+    @keyframes tail-wag{0%{transform:rotate(-6deg)}100%{transform:rotate(10deg)}}
+    @keyframes bell-swing{0%{transform:rotate(-5deg)}100%{transform:rotate(6deg)}}
+    @media (prefers-reduced-motion:reduce){.reindeer-head-idle,.reindeer-ear,.reindeer-tail,.collar-bell{animation:none}}
+
+    /* ===== Chú lùn: bong bóng thoại, nhảy nhẹ, màn cánh gà và dàn đồng ca ===== */
+    .elf-hop{transform-origin:230px 523px}
+    .elf-hop.hop{animation:elf-hop 2.8s ease-in-out infinite}
+    @keyframes elf-hop{
+      0%,46%,100%{transform:translateY(0) scale(1,1)}
+      8%{transform:translateY(0) scale(1.05,.93)}
+      20%{transform:translateY(-34px) scale(.97,1.04)}
+      32%{transform:translateY(0) scale(1.05,.94)}
+      39%{transform:translateY(-14px) scale(1,1)}
+      45%{transform:translateY(0) scale(1.02,.98)}}
+
+    #elfBtn,#snowBtn{position:fixed;z-index:25;margin:0;padding:0;border:0;background:transparent;cursor:pointer;display:none;border-radius:14px;-webkit-tap-highlight-color:transparent}
+    #elfBtn.on,#snowBtn.on{display:block}
+    #elfBtn:focus-visible,#snowBtn:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+    #elfBubble,#snowBubble{position:fixed;z-index:26;left:0;top:0;display:none;pointer-events:none;max-width:min(250px,64vw);box-sizing:border-box;
+      padding:9px 15px;text-align:center;font:600 clamp(13px,1.45vw,16px)/1.4 "Noto Serif","Times New Roman",serif;color:#3b2616;
+      background:#fffdf6;border:3px solid #3b2616;border-radius:18px;
+      opacity:0;transform:translateY(8px) scale(.94);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+    #elfBubble.show,#snowBubble.show{opacity:1;transform:none}
+    #elfBubble::after,#snowBubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-10px;width:14px;height:14px;background:#fffdf6;
+      border-right:3px solid #3b2616;border-bottom:3px solid #3b2616;border-bottom-right-radius:4px;transform:translateX(-50%) rotate(45deg)}
+
+    /* Màn cánh gà: hai tấm màn nhung đỏ khép vào giữa, kèm diềm màn phía trên */
+    #curtain{position:fixed;inset:0;z-index:36;overflow:hidden;pointer-events:none;visibility:hidden}
+    #curtain.run{visibility:visible;pointer-events:auto}
+    .cp{position:absolute;top:0;bottom:0;width:52%;will-change:transform;transition:transform 1.7s cubic-bezier(.65,0,.35,1);
+      background:
+        linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 78%,rgba(0,0,0,.38)),
+        repeating-linear-gradient(90deg,#7a121b 0,#a8222c 20px,#c93440 34px,#a8222c 48px,#7a121b 68px)}
+    .cl{left:0;transform:translateX(-103%);border-right:6px solid #e0a82e;box-shadow:inset -24px 0 38px rgba(0,0,0,.3)}
+    .cr{right:0;transform:translateX(103%);border-left:6px solid #e0a82e;box-shadow:inset 24px 0 38px rgba(0,0,0,.3)}
+    .cvalance{position:absolute;left:0;right:0;top:0;height:min(9vh,76px);transform:translateY(-120%);will-change:transform;
+      transition:transform 1.7s cubic-bezier(.65,0,.35,1);
+      background:linear-gradient(180deg,#8e1b24,#b3262f);border-bottom:5px solid #e0a82e;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+    .cvalance::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;margin-top:5px;
+      background:radial-gradient(circle at 22px 0,#a8222c 21px,transparent 22px) 0 0/44px 18px repeat-x}
+    #curtain.closed .cl,#curtain.closed .cr{transform:none}
+    #curtain.closed .cvalance{transform:none}
+
+    /* Dàn đồng ca (đã gỡ lỗi nốt nhạc: nhóm ngoài định vị, nhóm trong mới chạy animation) */
+    .elf-sway-1{transform-origin:0 0;animation:gentle-sway 2.2s ease-in-out infinite alternate}
+    .elf-sway-2{transform-origin:0 0;animation:gentle-sway 2.2s ease-in-out -0.55s infinite alternate}
+    .elf-sway-3{transform-origin:0 0;animation:gentle-sway 2.2s ease-in-out -1.1s infinite alternate}
+    .elf-sway-4{transform-origin:0 0;animation:gentle-sway 2.2s ease-in-out -0.3s infinite alternate}
+    .elf-sway-5{transform-origin:0 0;animation:gentle-sway 2.2s ease-in-out -0.85s infinite alternate}
+    .songbook-sway{transform-origin:0 -95px;animation:book-tilt 2.2s ease-in-out infinite alternate}
+    .violin-bow{animation:bow-stroke 1.1s ease-in-out infinite alternate}
+    .handbell-ring-l{transform-origin:-24px -86px;animation:bell-ring .6s ease-in-out infinite alternate}
+    .handbell-ring-r{transform-origin:24px -86px;animation:bell-ring .6s ease-in-out -0.3s infinite alternate}
+    .tambourine-tap{transform-origin:18px -84px;animation:tamb-shake .7s ease-in-out infinite alternate}
+    .note-float-1{animation:note-rise 2.4s ease-in-out infinite alternate}
+    .note-float-2{animation:note-rise 2.4s ease-in-out -0.8s infinite alternate}
+    .note-float-3{animation:note-rise 2.4s ease-in-out -1.6s infinite alternate}
+    @keyframes gentle-sway{0%{transform:rotate(-1.8deg)}100%{transform:rotate(1.8deg)}}
+    @keyframes book-tilt{0%{transform:rotate(1.2deg)}100%{transform:rotate(-1.2deg)}}
+    @keyframes bow-stroke{0%{transform:translate(-6px,-4px)}100%{transform:translate(7px,5px)}}
+    @keyframes bell-ring{0%{transform:rotate(-10deg)}100%{transform:rotate(12deg)}}
+    @keyframes tamb-shake{0%{transform:rotate(-6deg)}100%{transform:rotate(8deg)}}
+    @keyframes note-rise{0%{transform:translateY(4px) rotate(-6deg);opacity:.75}100%{transform:translateY(-7px) rotate(6deg);opacity:1}}
+    @media (prefers-reduced-motion:reduce){
+      .elf-hop.hop,.elf-sway-1,.elf-sway-2,.elf-sway-3,.elf-sway-4,.elf-sway-5,.songbook-sway,.violin-bow,.handbell-ring-l,.handbell-ring-r,.tambourine-tap,.note-float-1,.note-float-2,.note-float-3{animation:none}
+      .cp,.cvalance,#elfBubble,#snowBubble{transition-duration:.01s}
+    }
+
+    /* Bong bóng chat "Chờ một chút": hiện khi hai tấm màn gần khép kín, biến mất ngay khi màn bắt đầu mở */
+    .cwait{position:absolute;left:50%;top:46%;z-index:2;max-width:80vw;padding:13px 24px;box-sizing:border-box;white-space:nowrap;
+      font:600 clamp(19px,2.6vw,28px)/1.3 "Noto Serif","Times New Roman",serif;color:#3b2616;
+      background:#fffdf6;border-radius:24px 24px 24px 6px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 3px rgba(224,168,46,.9);
+      opacity:0;transform:translate(-50%,-50%) scale(.85);transform-origin:0% 100%;
+      transition:opacity .25s ease,transform .25s ease}
+    #curtain.closed .cwait{opacity:1;transform:translate(-50%,-50%) scale(1);
+      transition:opacity .35s ease 1.15s,transform .45s cubic-bezier(.2,.9,.3,1.3) 1.15s}
+    .cwait::after{content:"";position:absolute;left:-1px;bottom:-9px;width:16px;height:16px;background:#fffdf6;
+      clip-path:polygon(0 0,100% 0,0 100%);border-bottom-left-radius:2px}
+    @media (prefers-reduced-motion:reduce){.cwait,#curtain.closed .cwait{transition-duration:.01s;transition-delay:0s}}
+
+    /* ===== Người tuyết: bong bóng "Bạn có thư gửi đến", nhảy nhẹ, phong bì bay ra, mở thư ===== */
+    .snow-hop{transform-origin:230px 518px}
+    .snow-hop.hop{animation:snow-hop 2.6s ease-in-out infinite}
+    @keyframes snow-hop{
+      0%,46%,100%{transform:translateY(0) scale(1,1)}
+      8%{transform:translateY(0) scale(1.05,.94)}
+      21%{transform:translateY(-30px) scale(.97,1.04)}
+      33%{transform:translateY(0) scale(1.05,.94)}
+      40%{transform:translateY(-12px) scale(1,1)}
+      45%{transform:translateY(0) scale(1.02,.98)}}
+
+    #mailLayer{position:fixed;inset:0;z-index:27;pointer-events:none;overflow:hidden}
+    .mail{--w:clamp(78px,10vw,128px);position:absolute;width:var(--w);margin:calc(var(--w)*-.29) 0 0 calc(var(--w)/-2);pointer-events:none}
+    .mail-fly{animation:mail-fly .95s cubic-bezier(.2,.85,.25,1.12) both;animation-delay:calc(var(--i)*.13s)}
+    .mail-in{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;
+      filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent;
+      animation:mail-bob 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.5s)}
+    .mail-in:hover{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) brightness(1.13)}
+    .mail-in:focus-visible{outline:3px solid #ffd166;outline-offset:4px;border-radius:8px}
+    .mail-svg{display:block;width:100%;height:auto;overflow:visible}
+    .mail.gone .mail-fly{animation:mail-gone .55s ease-in forwards}
+    .mail.gone .mail-in{animation:none;pointer-events:none}
+    @keyframes mail-fly{
+      0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15) rotate(var(--r0))}
+      14%{opacity:1}
+      100%{opacity:1;transform:translate(0,0) scale(1) rotate(var(--r1))}}
+    @keyframes mail-bob{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-8px) rotate(2deg)}}
+    @keyframes mail-gone{
+      0%{opacity:1;transform:rotate(var(--r1)) scale(1)}
+      100%{opacity:0;transform:rotate(calc(var(--r1) + 40deg)) scale(.1) translateY(-30px)}}
+
+    #letterModal{position:fixed;inset:0;z-index:38;display:none}
+    #letterModal.open{display:block}
+    .lmBack{position:absolute;inset:0;background:rgba(5,8,20,.76);opacity:0;transition:opacity .45s ease}
+    #letterModal.s1 .lmBack{opacity:1}
+    .lmStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .lmEnv{width:min(74vw,420px);filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+    .lmEnv .env-flap{transform-origin:0 -106px}
+    #letterModal.s2 .env-flap{animation:flap-open .65s ease-in-out forwards}
+    @keyframes flap-open{0%{transform:scaleY(1)}100%{transform:scaleY(-1)}}
+    #letterModal.s3 .lmEnv{transform:translateY(38vh) scale(.88)!important;opacity:0;transition:transform .9s ease-in,opacity .7s ease-in .1s}
+    .lmLetter{position:absolute;left:50%;top:50%;width:min(88vw,calc(80vh*.7042),520px);transform:translate(-50%,-34%) scale(.3);opacity:0;
+      pointer-events:auto;cursor:pointer;transition:transform 1s cubic-bezier(.2,.85,.25,1.05),opacity .55s ease}
+    .lmLetter svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+    #letterModal.s3 .lmLetter{transform:translate(-50%,-50%) scale(1);opacity:1}
+    #letterModal.closing .lmLetter{transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .5s ease-in,opacity .45s ease-in}
+    #letterModal.closing .lmBack{opacity:0;transition:opacity .5s ease}
+    .lmClose{position:absolute;left:50%;bottom:max(3vh,18px);transform:translateX(-50%);padding:10px 26px;
+      font:600 17px/1.2 "Noto Serif","Times New Roman",serif;color:#fbf0d4;background:linear-gradient(#8e2f27,#5a1f1a);
+      border:2px solid #c9a14a;border-radius:4px;box-shadow:0 2px 0 #2e0f0c,inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;
+      opacity:0;pointer-events:none;transition:opacity .5s ease}
+    #letterModal.s4 .lmClose{opacity:1;pointer-events:auto}
+    #letterModal.closing .lmClose{opacity:0;pointer-events:none}
+    .lmClose:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+
+    /* Chữ viết tay trong lá thư */
+    .hw-d{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:600;font-size:18px;fill:#7c5836}
+    .hw-t{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:27px;fill:#4a2c16}
+    .hw-b{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:600;font-size:21px;fill:#54341c;letter-spacing:.2px}
+    .hw-s{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:26px;fill:#4a2c16}
+    @media (prefers-reduced-motion:reduce){
+      .snow-hop.hop,.mail-in{animation:none}
+      .mail-fly{animation-duration:.01s;animation-delay:0s}
+      .lmBack,.lmEnv,.lmLetter,.lmClose{transition-duration:.01s}
+      #letterModal.s2 .env-flap{animation-duration:.01s}
+    }
 </style>
 </head>
 <body class="locked">
@@ -524,6 +694,177 @@ body::after{
     </svg>
   </div>
 </div>
+<svg class="layer" id="lBarn" aria-hidden="true">
+  <defs>
+    <filter id="bn-deep" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="2" dy="8" stdDeviation="5" flood-color="#1a2421" flood-opacity="0.25"/></filter>
+    <filter id="bn-layer" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="1.5" dy="3.5" stdDeviation="2.2" flood-color="#1d2622" flood-opacity="0.22"/></filter>
+    <filter id="bn-crisp" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="1" flood-color="#1a1815" flood-opacity="0.26"/></filter>
+    <filter id="bn-inner" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#120905" flood-opacity="0.65"/></filter>
+  </defs>
+  <g id="barn">
+    <!-- Thân tường gỗ đỏ, mái gambrel -->
+    <g filter="url(#bn-deep)">
+      <polygon points="340,76 196,144 162,238 162,438 518,438 518,238 484,144" fill="#c92a36"/>
+      <polygon points="340,76 340,438 518,438 518,238 484,144" fill="#b0222d"/>
+      <g stroke="#8f1821" stroke-width="1.6" opacity="0.55">
+        <line x1="186" y1="238" x2="186" y2="438"/>
+        <line x1="210" y1="238" x2="210" y2="438"/>
+        <line x1="234" y1="238" x2="234" y2="438"/>
+        <line x1="446" y1="238" x2="446" y2="438"/>
+        <line x1="470" y1="238" x2="470" y2="438"/>
+        <line x1="494" y1="238" x2="494" y2="438"/>
+        <line x1="245" y1="122" x2="245" y2="232"/>
+        <line x1="275" y1="108" x2="275" y2="232"/>
+        <line x1="405" y1="108" x2="405" y2="232"/>
+        <line x1="435" y1="122" x2="435" y2="232"/>
+      </g>
+      <rect x="154" y="426" width="372" height="14" rx="2.5" fill="#64748b" filter="url(#bn-layer)"/>
+      <rect x="340" y="426" width="186" height="14" rx="2" fill="#475569"/>
+      <rect x="158" y="232" width="12" height="194" fill="#f8fafc" filter="url(#bn-crisp)"/>
+      <rect x="510" y="232" width="12" height="194" fill="#e2e8f0" filter="url(#bn-crisp)"/>
+      <rect x="156" y="228" width="368" height="11" rx="2" fill="#ffffff" filter="url(#bn-layer)"/>
+    </g>
+
+    <!-- Cửa kho cỏ khô trên gác mái & vòng nguyệt quế -->
+    <g filter="url(#bn-layer)">
+      <rect x="308" y="132" width="64" height="62" rx="4" fill="#ffffff"/>
+      <rect x="314" y="138" width="52" height="50" rx="2" fill="#5c3514"/>
+      <path d="M 316 186 Q 328 168 340 174 Q 354 166 364 186 Z" fill="#ffb703"/>
+      <path d="M 322 186 L 328 172 M 340 186 L 342 170 M 355 186 L 350 173" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(340, 160)" filter="url(#bn-crisp)">
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#2d6a4f" stroke-width="6"/>
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#40916c" stroke-width="3" stroke-dasharray="4 4"/>
+        <circle cx="-10" cy="-6" r="2.2" fill="#e63946"/>
+        <circle cx="10" cy="-6" r="2.2" fill="#e63946"/>
+        <circle cx="-8" cy="9" r="2.2" fill="#ffb703"/>
+        <circle cx="8" cy="9" r="2.2" fill="#ffb703"/>
+        <path d="M 0 -13 L -7 -19 L -4 -11 L 0 -13 L 4 -11 L 7 -19 Z" fill="#e63946"/>
+      </g>
+    </g>
+
+    <!-- Cửa chuồng: khung trắng + lòng chuồng (phần tĩnh) -->
+    <rect x="244" y="248" width="192" height="178" rx="4" fill="#ffffff" filter="url(#bn-layer)"/>
+    <g filter="url(#bn-inner)">
+      <rect x="254" y="258" width="172" height="168" fill="#3d2212"/>
+      <rect x="254" y="346" width="172" height="8" fill="#5c3514"/>
+      <rect x="254" y="372" width="172" height="8" fill="#5c3514"/>
+      <rect x="284" y="338" width="9" height="88" fill="#6b3e18"/>
+      <rect x="387" y="338" width="9" height="88" fill="#6b3e18"/>
+      <path d="M 254 426 Q 290 392 340 404 Q 390 390 426 426 Z" fill="#f4a261"/>
+      <path d="M 268 426 Q 305 402 345 412 Q 382 400 414 426 Z" fill="#ffb703"/>
+    </g>
+
+    <!-- Hai cánh cửa gỗ mở sang hai bên -->
+    <g filter="url(#bn-deep)">
+      <polygon points="254,258 202,266 202,422 254,426" fill="#d62828"/>
+      <polygon points="254,258 202,266 202,422 254,426" fill="none" stroke="#ffffff" stroke-width="5"/>
+      <line x1="204" y1="344" x2="252" y2="344" stroke="#ffffff" stroke-width="4.5"/>
+      <line x1="205" y1="268" x2="251" y2="342" stroke="#ffffff" stroke-width="4"/>
+      <line x1="251" y1="346" x2="205" y2="420" stroke="#ffffff" stroke-width="4"/>
+      <rect x="242" y="282" width="14" height="5" rx="1.5" fill="#2b3440"/>
+      <rect x="242" y="394" width="14" height="5" rx="1.5" fill="#2b3440"/>
+    </g>
+    <g filter="url(#bn-deep)">
+      <polygon points="426,258 478,266 478,422 426,426" fill="#b81d1d"/>
+      <polygon points="426,258 478,266 478,422 426,426" fill="none" stroke="#f1f5f9" stroke-width="5"/>
+      <line x1="428" y1="344" x2="476" y2="344" stroke="#f1f5f9" stroke-width="4.5"/>
+      <line x1="475" y1="268" x2="429" y2="342" stroke="#f1f5f9" stroke-width="4"/>
+      <line x1="429" y1="346" x2="475" y2="420" stroke="#f1f5f9" stroke-width="4"/>
+      <rect x="424" y="282" width="14" height="5" rx="1.5" fill="#1e252e"/>
+      <rect x="424" y="394" width="14" height="5" rx="1.5" fill="#1e252e"/>
+    </g>
+
+    <!-- Bảng hiệu gỗ -->
+    <g transform="translate(340, 232)" filter="url(#bn-layer)">
+      <rect x="-78" y="-14" width="156" height="28" rx="5" fill="#5c3514"/>
+      <rect x="-74" y="-10" width="148" height="20" rx="3" fill="#7c4722"/>
+      <circle cx="-68" cy="0" r="2.5" fill="#ffb703"/>
+      <circle cx="68" cy="0" r="2.5" fill="#ffb703"/>
+      <text x="0" y="4.5" text-anchor="middle" fill="#fef3c7" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="800" letter-spacing="1.6">REINDEER BARN</text>
+    </g>
+
+    <!-- Mái vòm đôi lợp ngói xanh, tuyết phủ -->
+    <g filter="url(#bn-deep)">
+      <path d="M 340 66 L 186 138 L 146 244 L 164 248 L 198 148 L 340 82 L 482 148 L 516 248 L 534 244 L 494 138 Z" fill="#2d6a4f"/>
+      <path d="M 340 56 L 182 130 L 140 242 Q 148 252 158 244 Q 166 250 172 238 L 202 150 L 340 84 L 478 150 L 508 238 Q 514 250 522 244 Q 532 252 540 242 L 498 130 Z" fill="#ffffff" filter="url(#bn-layer)"/>
+      <path d="M 340 56 L 498 130 L 540 242 Q 532 252 522 244 Q 514 250 508 238 L 478 150 L 340 84 Z" fill="#f1f5f9"/>
+      <g transform="translate(340, 46)" filter="url(#bn-crisp)">
+        <rect x="-3" y="4" width="6" height="14" fill="#5c3514"/>
+        <path d="M -8 -2 L -16 -18 M -12 -9 L -20 -8" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 8 -2 L 16 -18 M 12 -9 L 20 -8" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="7" fill="#ffb703"/>
+      </g>
+    </g>
+
+    <!-- Thùng quà bên trái & thùng cỏ bên phải -->
+    <g transform="translate(155, 405)" filter="url(#bn-layer)">
+      <rect x="-28" y="-18" width="56" height="36" rx="4" fill="#ffb703"/>
+      <rect x="0" y="-18" width="28" height="36" rx="3" fill="#f4a261"/>
+      <line x1="-14" y1="-18" x2="-14" y2="18" stroke="#8d5524" stroke-width="2.5"/>
+      <line x1="14" y1="-18" x2="14" y2="18" stroke="#8d5524" stroke-width="2.5"/>
+      <path d="M -26 -18 Q -10 -22 8 -18 Q 2 -13 -12 -14 Q -24 -13 -26 -18 Z" fill="#ffffff"/>
+    </g>
+    <g transform="translate(522, 402)" filter="url(#bn-layer)">
+      <rect x="-24" y="-14" width="32" height="36" rx="4" fill="#8d5524"/>
+      <line x1="-24" y1="-4" x2="8" y2="-4" stroke="#2b3440" stroke-width="2.5"/>
+      <line x1="-24" y1="12" x2="8" y2="12" stroke="#2b3440" stroke-width="2.5"/>
+      <path d="M -2 22 C -6 4, 2 -12, 16 -12 C 30 -12, 36 4, 32 22 Z" fill="#e6ccb2" filter="url(#bn-crisp)"/>
+      <path d="M 10 -12 L 16 -20 L 22 -12 Z" fill="#ddb892"/>
+      <line x1="10" y1="-12" x2="22" y2="-12" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
+<svg class="layer" id="lBarnFx" aria-hidden="true">
+  <defs><clipPath id="bn-clip"><rect x="254" y="258" width="172" height="168"/></clipPath></defs>
+  <g id="barnFx">
+    <!-- Quầng sáng ấm trong chuồng (nhấp nháy nhẹ, cắt gọn trong lòng chuồng) -->
+    <g clip-path="url(#bn-clip)">
+      <circle class="warm-glow" cx="340" cy="296" r="64" fill="#ffd166" fill-opacity="0.24"/>
+      <circle class="warm-glow" cx="340" cy="296" r="38" fill="#ffbe0b" fill-opacity="0.32"/>
+    </g>
+
+    <!-- Chú tuần lộc mũi đỏ thò đầu ra, gật gù -->
+    <g class="barn-reindeer-head">
+      <path d="M 322 392 L 326 346 L 354 346 L 358 392 Z" fill="#9c5a2c"/>
+      <path d="M 324 374 Q 340 382 356 374 L 357 383 Q 340 391 323 383 Z" fill="#e63946"/>
+      <circle cx="340" cy="385" r="5.5" fill="#ffb703"/>
+      <g transform="translate(340, 336)">
+        <path d="M -12 -14 L -24 -42 M -18 -27 L -30 -25 M -21 -34 L -15 -44" stroke="#e6ccb2" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M 12 -14 L 24 -42 M 18 -27 L 30 -25 M 21 -34 L 15 -44" stroke="#ddb892" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="-22" cy="-8" rx="10" ry="4.5" transform="rotate(-22 -22 -8)" fill="#8c5027"/>
+        <ellipse cx="22" cy="-8" rx="10" ry="4.5" transform="rotate(22 22 -8)" fill="#7c4722"/>
+        <path d="M -18 -8 C -18 -20, 18 -20, 18 -8 L 15 10 C 12 18, -12 18, -15 10 Z" fill="#b06a3b"/>
+        <ellipse cx="0" cy="7" rx="11" ry="8" fill="#e6ccb2"/>
+        <circle cx="-8" cy="-4" r="3.2" fill="#1e293b"/>
+        <circle cx="-9" cy="-5" r="1.1" fill="#ffffff"/>
+        <circle cx="8" cy="-4" r="3.2" fill="#1e293b"/>
+        <circle cx="7" cy="-5" r="1.1" fill="#ffffff"/>
+        <circle cx="0" cy="5" r="5.5" fill="#ef233c"/>
+        <circle cx="-1.8" cy="3.2" r="1.8" fill="#ffccd5"/>
+      </g>
+    </g>
+    <!-- Thanh chắn ngang thấp của cửa chuồng -->
+    <rect x="254" y="388" width="172" height="10" fill="#7c4722"/>
+
+    <!-- ĐÈN TREO (đã sửa): nhóm ngoài định vị tại móc (340,258); nhóm trong chỉ đung đưa quanh móc -->
+    <g transform="translate(340, 258)">
+      <g class="barn-lantern">
+        <rect x="-5" y="0" width="10" height="4" rx="1.5" fill="#ffb703"/>
+        <circle cx="0" cy="6" r="3.2" fill="none" stroke="#ffb703" stroke-width="2"/>
+        <line x1="0" y1="9.5" x2="0" y2="17" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <path d="M -11 22 L 0 15 L 11 22 Z" fill="#2b3440"/>
+        <rect x="-12" y="22" width="24" height="3" rx="1" fill="#ffb703"/>
+        <path d="M -9 25 L 9 25 L 11 41 L -11 41 Z" fill="#ffb703"/>
+        <path d="M -6 26 L 6 26 L 7.5 40 L -7.5 40 Z" fill="#fff3b0"/>
+        <path d="M 0 31 C 3.5 34, 3.5 38, 0 39.5 C -3.5 38, -3.5 34, 0 31 Z" fill="#fb8500"/>
+        <line x1="-9.5" y1="25" x2="-11.5" y2="41" stroke="#2b3440" stroke-width="2.2"/>
+        <line x1="9.5" y1="25" x2="11.5" y2="41" stroke="#2b3440" stroke-width="2.2"/>
+        <rect x="-12" y="41" width="24" height="3.5" rx="1.2" fill="#2b3440"/>
+        <circle cx="0" cy="46.5" r="2.2" fill="#ffb703"/>
+      </g>
+    </g>
+  </g>
+</svg>
 <svg class="layer" id="lTower" aria-hidden="true">
   <g id="tower">
       <g id="bell-tower">
@@ -806,7 +1147,7 @@ body::after{
 </svg>
 <svg class="layer" id="lFront" aria-hidden="true">
   <g id="hillsFront"></g>
-  <g id="elf">
+  <g id="elf"><g class="elf-hop" id="elfHop">
       <g id="christmas-elf">
         <!-- Bóng đổ tiếp xúc trực tiếp dưới đế ủng -->
         <ellipse cx="230" cy="524" rx="68" ry="9" fill="#5b72a3" fill-opacity=".5"/>
@@ -995,180 +1336,377 @@ body::after{
           </g>
         </g>
       </g>
-  </g>
-</svg>
-<svg class="layer" id="lBarn" aria-hidden="true">
-  <defs>
-    <filter id="bn-deep" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="2" dy="8" stdDeviation="5" flood-color="#1a2421" flood-opacity="0.25"/></filter>
-    <filter id="bn-layer" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="1.5" dy="3.5" stdDeviation="2.2" flood-color="#1d2622" flood-opacity="0.22"/></filter>
-    <filter id="bn-crisp" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="1" flood-color="#1a1815" flood-opacity="0.26"/></filter>
-    <filter id="bn-inner" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#120905" flood-opacity="0.65"/></filter>
-  </defs>
-  <g id="barn">
-      <g id="reindeer-barn">
-        <ellipse cx="340" cy="442" rx="220" ry="15" fill="#c7d5ce"/>
-
-        <!-- A. Thân tường gỗ đỏ & mặt tiền chuồng -->
-        <g filter="url(#bn-deep)">
-          <polygon points="340,76 196,144 162,238 162,438 518,438 518,238 484,144" fill="#c92a36"/>
-          <polygon points="340,76 340,438 518,438 518,238 484,144" fill="#b0222d"/>
-          <g stroke="#8f1821" stroke-width="1.6" opacity="0.55">
-            <line x1="186" y1="238" x2="186" y2="438"/>
-            <line x1="210" y1="238" x2="210" y2="438"/>
-            <line x1="234" y1="238" x2="234" y2="438"/>
-            <line x1="446" y1="238" x2="446" y2="438"/>
-            <line x1="470" y1="238" x2="470" y2="438"/>
-            <line x1="494" y1="238" x2="494" y2="438"/>
-            <line x1="245" y1="122" x2="245" y2="232"/>
-            <line x1="275" y1="108" x2="275" y2="232"/>
-            <line x1="405" y1="108" x2="405" y2="232"/>
-            <line x1="435" y1="122" x2="435" y2="232"/>
-          </g>
-          <rect x="154" y="426" width="372" height="14" rx="2.5" fill="#64748b" filter="url(#bn-layer)"/>
-          <rect x="340" y="426" width="186" height="14" rx="2" fill="#475569"/>
-          <rect x="158" y="232" width="12" height="194" fill="#f8fafc" filter="url(#bn-crisp)"/>
-          <rect x="510" y="232" width="12" height="194" fill="#e2e8f0" filter="url(#bn-crisp)"/>
-          <rect x="156" y="228" width="368" height="11" rx="2" fill="#ffffff" filter="url(#bn-layer)"/>
+  </g></g>
+  <g id="gifts"></g>
+  <g id="choir" style="display:none">
+    <defs>
+      <!-- Thân và đầu chung của chú lùn (không gồm tay và miệng, để tuỳ biến theo từng nhạc cụ) -->
+      <g id="elf-body-base">
+        <g>
+          <rect x="-15" y="-44" width="11" height="32" fill="#ffffff"/>
+          <rect x="-15" y="-38" width="11" height="6" fill="#e63946"/>
+          <rect x="-15" y="-26" width="11" height="6" fill="#e63946"/>
+          <rect x="4" y="-44" width="11" height="32" fill="#ffffff"/>
+          <rect x="4" y="-38" width="11" height="6" fill="#e63946"/>
+          <rect x="4" y="-26" width="11" height="6" fill="#e63946"/>
+          <path d="M -3 0 L -26 0 C -34 0, -37 -8, -32 -14 C -29 -17, -25 -12, -23 -9 L -3 -13 Z" fill="var(--shoe, #2d6a4f)"/>
+          <circle cx="-33" cy="-14" r="3" fill="#ffb703"/>
+          <path d="M 3 0 L 26 0 C 34 0, 37 -8, 32 -14 C 29 -17, 25 -12, 23 -9 L 3 -13 Z" fill="var(--shoe, #2d6a4f)"/>
+          <circle cx="33" cy="-14" r="3" fill="#ffb703"/>
         </g>
-
-        <!-- B. Cửa kho cỏ khô & vòng nguyệt quế -->
-        <g filter="url(#bn-layer)">
-          <rect x="308" y="132" width="64" height="62" rx="4" fill="#ffffff"/>
-          <rect x="314" y="138" width="52" height="50" rx="2" fill="#5c3514"/>
-          <path d="M 316 186 Q 328 168 340 174 Q 354 166 364 186 Z" fill="#ffb703"/>
-          <path d="M 322 186 L 328 172 M 340 186 L 342 170 M 355 186 L 350 173" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
-          <g transform="translate(340, 160)" filter="url(#bn-crisp)">
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#2d6a4f" stroke-width="6"/>
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#40916c" stroke-width="3" stroke-dasharray="4 4"/>
-            <circle cx="-10" cy="-6" r="2.2" fill="#e63946"/>
-            <circle cx="10" cy="-6" r="2.2" fill="#e63946"/>
-            <circle cx="-8" cy="9" r="2.2" fill="#ffb703"/>
-            <circle cx="8" cy="9" r="2.2" fill="#ffb703"/>
-            <path d="M 0 -13 L -7 -19 L -4 -11 L 0 -13 L 4 -11 L 7 -19 Z" fill="#e63946"/>
-          </g>
+        <g>
+          <path d="M -25 -112 L 25 -112 L 35 -36 L -35 -36 Z" fill="var(--tunic, #2d6a4f)"/>
+          <polygon points="-35,-36 -26,-36 -30,-28" fill="#ffffff"/>
+          <polygon points="-22,-36 -12,-36 -17,-28" fill="#ffffff"/>
+          <polygon points="-8,-36 2,-36 -3,-28" fill="#ffffff"/>
+          <polygon points="6,-36 16,-36 11,-28" fill="#ffffff"/>
+          <polygon points="20,-36 35,-36 27,-28" fill="#ffffff"/>
+          <rect x="-30" y="-68" width="60" height="9" rx="2" fill="#2b3440"/>
+          <rect x="-8" y="-70" width="16" height="13" rx="2.5" fill="#ffb703"/>
+          <rect x="-4" y="-66" width="8" height="5" rx="1" fill="#2b3440"/>
+          <polygon points="-24,-112 24,-112 18,-96 9,-103 0,-94 -9,-103 -18,-96" fill="var(--collar, #e63946)"/>
         </g>
-
-        <!-- C. Cửa chuồng lớn & không gian bên trong -->
-        <g id="barn-entrance">
-          <rect x="244" y="248" width="192" height="178" rx="4" fill="#ffffff" filter="url(#bn-layer)"/>
-
-          <g filter="url(#bn-inner)">
-            <rect x="254" y="258" width="172" height="168" fill="#3d2212"/>
-            <rect x="254" y="346" width="172" height="8" fill="#5c3514"/>
-            <rect x="254" y="372" width="172" height="8" fill="#5c3514"/>
-            <rect x="284" y="338" width="9" height="88" fill="#6b3e18"/>
-            <rect x="387" y="338" width="9" height="88" fill="#6b3e18"/>
-
-            <circle class="warm-glow" cx="340" cy="296" r="64" fill="#ffd166" fill-opacity="0.24"/>
-            <circle class="warm-glow" cx="340" cy="296" r="38" fill="#ffbe0b" fill-opacity="0.32"/>
-
-            <path d="M 254 426 Q 290 392 340 404 Q 390 390 426 426 Z" fill="#f4a261"/>
-            <path d="M 268 426 Q 305 402 345 412 Q 382 400 414 426 Z" fill="#ffb703"/>
-
-            <!-- Chú tuần lộc mũi đỏ thò đầu qua cửa chuồng -->
-            <g class="barn-reindeer-head" filter="url(#bn-layer)">
-              <path d="M 322 392 L 326 346 L 354 346 L 358 392 Z" fill="#9c5a2c"/>
-              <path d="M 324 374 Q 340 382 356 374 L 357 383 Q 340 391 323 383 Z" fill="#e63946"/>
-              <circle cx="340" cy="385" r="5.5" fill="#ffb703"/>
-              <g transform="translate(340, 336)">
-                <path d="M -12 -14 L -24 -42 M -18 -27 L -30 -25 M -21 -34 L -15 -44" stroke="#e6ccb2" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                <path d="M 12 -14 L 24 -42 M 18 -27 L 30 -25 M 21 -34 L 15 -44" stroke="#ddb892" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                <ellipse cx="-22" cy="-8" rx="10" ry="4.5" transform="rotate(-22 -22 -8)" fill="#8c5027"/>
-                <ellipse cx="22" cy="-8" rx="10" ry="4.5" transform="rotate(22 22 -8)" fill="#7c4722"/>
-                <path d="M -18 -8 C -18 -20, 18 -20, 18 -8 L 15 10 C 12 18, -12 18, -15 10 Z" fill="#b06a3b"/>
-                <ellipse cx="0" cy="7" rx="11" ry="8" fill="#e6ccb2"/>
-                <circle cx="-8" cy="-4" r="3.2" fill="#1e293b"/>
-                <circle cx="-9" cy="-5" r="1.1" fill="#ffffff"/>
-                <circle cx="8" cy="-4" r="3.2" fill="#1e293b"/>
-                <circle cx="7" cy="-5" r="1.1" fill="#ffffff"/>
-                <circle cx="0" cy="5" r="5.5" fill="#ef233c" filter="url(#bn-crisp)"/>
-                <circle cx="-1.8" cy="3.2" r="1.8" fill="#ffccd5"/>
-              </g>
-            </g>
-
-            <rect x="254" y="388" width="172" height="10" fill="#7c4722" filter="url(#bn-crisp)"/>
+        <g transform="translate(0, -138)">
+          <polygon points="-21,-4 -38,-14 -23,9" fill="#f7c59f"/>
+          <polygon points="21,-4 38,-14 23,9" fill="#f7c59f"/>
+          <circle cx="0" cy="0" r="24" fill="#fbd3b4"/>
+          <path d="M -22 -8 Q -12 -18 0 -10 Q 12 -18 22 -8 Q 16 -22 0 -22 Q -16 -22 -22 -8 Z" fill="var(--hair, #8d5524)"/>
+          <circle cx="-9" cy="-2" r="3.2" fill="#1e293b"/>
+          <circle cx="-10" cy="-3.2" r="1.1" fill="#ffffff"/>
+          <circle cx="9" cy="-2" r="3.2" fill="#1e293b"/>
+          <circle cx="8" cy="-3.2" r="1.1" fill="#ffffff"/>
+          <path d="M -13 -8 Q -9 -11 -5 -8" stroke="#5c3514" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M 5 -8 Q 9 -11 13 -8" stroke="#5c3514" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="-14" cy="5" r="4" fill="#f28482" opacity="0.6"/>
+          <circle cx="14" cy="5" r="4" fill="#f28482" opacity="0.6"/>
+          <g>
+            <path d="M -22 -14 C -18 -42, 6 -56, 30 -44 C 18 -34, 18 -22, 22 -14 Z" fill="var(--tunic, #2d6a4f)"/>
+            <circle cx="31" cy="-43" r="5" fill="#ffb703"/>
+            <rect x="-25" y="-19" width="50" height="9" rx="4.5" fill="var(--collar, #e63946)"/>
           </g>
-
-          <!-- ĐÈN TREO ĐÃ SỬA: nhóm ngoài chỉ định vị trí treo (translate), nhóm trong mới chạy animation đung đưa quanh móc treo.
-               Trước đây animation CSS ghi đè thuộc tính transform="translate(340,258)" nên đèn bị nhảy về góc trên bên trái. -->
-          <g transform="translate(340, 258)" filter="url(#bn-crisp)">
-            <g class="barn-lantern">
-              <rect x="-5" y="0" width="10" height="4" rx="1.5" fill="#ffb703"/>
-              <circle cx="0" cy="6" r="3.2" fill="none" stroke="#ffb703" stroke-width="2"/>
-              <line x1="0" y1="9.5" x2="0" y2="17" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="3 2"/>
-              <path d="M -11 22 L 0 15 L 11 22 Z" fill="#2b3440"/>
-              <rect x="-12" y="22" width="24" height="3" rx="1" fill="#ffb703"/>
-              <path d="M -9 25 L 9 25 L 11 41 L -11 41 Z" fill="#ffb703"/>
-              <path d="M -6 26 L 6 26 L 7.5 40 L -7.5 40 Z" fill="#fff3b0"/>
-              <path d="M 0 31 C 3.5 34, 3.5 38, 0 39.5 C -3.5 38, -3.5 34, 0 31 Z" fill="#fb8500"/>
-              <line x1="-9.5" y1="25" x2="-11.5" y2="41" stroke="#2b3440" stroke-width="2.2"/>
-              <line x1="9.5" y1="25" x2="11.5" y2="41" stroke="#2b3440" stroke-width="2.2"/>
-              <rect x="-12" y="41" width="24" height="3.5" rx="1.2" fill="#2b3440"/>
-              <circle cx="0" cy="46.5" r="2.2" fill="#ffb703"/>
-            </g>
-          </g>
-
-          <!-- Hai cánh cửa gỗ mở rộng -->
-          <g filter="url(#bn-deep)">
-            <polygon points="254,258 202,266 202,422 254,426" fill="#d62828"/>
-            <polygon points="254,258 202,266 202,422 254,426" fill="none" stroke="#ffffff" stroke-width="5"/>
-            <line x1="204" y1="344" x2="252" y2="344" stroke="#ffffff" stroke-width="4.5"/>
-            <line x1="205" y1="268" x2="251" y2="342" stroke="#ffffff" stroke-width="4"/>
-            <line x1="251" y1="346" x2="205" y2="420" stroke="#ffffff" stroke-width="4"/>
-            <rect x="242" y="282" width="14" height="5" rx="1.5" fill="#2b3440"/>
-            <rect x="242" y="394" width="14" height="5" rx="1.5" fill="#2b3440"/>
-          </g>
-          <g filter="url(#bn-deep)">
-            <polygon points="426,258 478,266 478,422 426,426" fill="#b81d1d"/>
-            <polygon points="426,258 478,266 478,422 426,426" fill="none" stroke="#f1f5f9" stroke-width="5"/>
-            <line x1="428" y1="344" x2="476" y2="344" stroke="#f1f5f9" stroke-width="4.5"/>
-            <line x1="475" y1="268" x2="429" y2="342" stroke="#f1f5f9" stroke-width="4"/>
-            <line x1="429" y1="346" x2="475" y2="420" stroke="#f1f5f9" stroke-width="4"/>
-            <rect x="424" y="282" width="14" height="5" rx="1.5" fill="#1e252e"/>
-            <rect x="424" y="394" width="14" height="5" rx="1.5" fill="#1e252e"/>
-          </g>
-
-          <!-- Bảng hiệu gỗ -->
-          <g transform="translate(340, 232)" filter="url(#bn-layer)">
-            <rect x="-78" y="-14" width="156" height="28" rx="5" fill="#5c3514"/>
-            <rect x="-74" y="-10" width="148" height="20" rx="3" fill="#7c4722"/>
-            <circle cx="-68" cy="0" r="2.5" fill="#ffb703"/>
-            <circle cx="68" cy="0" r="2.5" fill="#ffb703"/>
-            <text x="0" y="4.5" text-anchor="middle" fill="#fef3c7" font-size="12.5" font-weight="800" letter-spacing="1.6">REINDEER BARN</text>
-          </g>
-        </g>
-
-        <!-- D. Mái vòm đôi lợp ngói xanh & tuyết phủ -->
-        <g filter="url(#bn-deep)">
-          <path d="M 340 66 L 186 138 L 146 244 L 164 248 L 198 148 L 340 82 L 482 148 L 516 248 L 534 244 L 494 138 Z" fill="#2d6a4f"/>
-          <path d="M 340 56 L 182 130 L 140 242 Q 148 252 158 244 Q 166 250 172 238 L 202 150 L 340 84 L 478 150 L 508 238 Q 514 250 522 244 Q 532 252 540 242 L 498 130 Z" fill="#ffffff" filter="url(#bn-layer)"/>
-          <path d="M 340 56 L 498 130 L 540 242 Q 532 252 522 244 Q 514 250 508 238 L 478 150 L 340 84 Z" fill="#f1f5f9"/>
-          <g transform="translate(340, 46)" filter="url(#bn-crisp)">
-            <rect x="-3" y="4" width="6" height="14" fill="#5c3514"/>
-            <path d="M -8 -2 L -16 -18 M -12 -9 L -20 -8" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M 8 -2 L 16 -18 M 12 -9 L 20 -8" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="7" fill="#ffb703"/>
-          </g>
-        </g>
-
-        <!-- Vật dụng bên ngoài: bó cỏ khô & thùng sữa -->
-        <g transform="translate(155, 405)" filter="url(#bn-layer)">
-          <rect x="-28" y="-18" width="56" height="36" rx="4" fill="#ffb703"/>
-          <rect x="0" y="-18" width="28" height="36" rx="3" fill="#f4a261"/>
-          <line x1="-14" y1="-18" x2="-14" y2="18" stroke="#8d5524" stroke-width="2.5"/>
-          <line x1="14" y1="-18" x2="14" y2="18" stroke="#8d5524" stroke-width="2.5"/>
-          <path d="M -26 -18 Q -10 -22 8 -18 Q 2 -13 -12 -14 Q -24 -13 -26 -18 Z" fill="#ffffff"/>
-        </g>
-        <g transform="translate(522, 402)" filter="url(#bn-layer)">
-          <rect x="-24" y="-14" width="32" height="36" rx="4" fill="#8d5524"/>
-          <line x1="-24" y1="-4" x2="8" y2="-4" stroke="#2b3440" stroke-width="2.5"/>
-          <line x1="-24" y1="12" x2="8" y2="12" stroke="#2b3440" stroke-width="2.5"/>
-          <path d="M -2 22 C -6 4, 2 -12, 16 -12 C 30 -12, 36 4, 32 22 Z" fill="#e6ccb2" filter="url(#bn-crisp)"/>
-          <path d="M 10 -12 L 16 -20 L 22 -12 Z" fill="#ddb892"/>
-          <line x1="10" y1="-12" x2="22" y2="-12" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"/>
         </g>
       </g>
+      <g id="mouth-singing" transform="translate(0, -138)">
+        <ellipse cx="0" cy="10" rx="5.5" ry="6.8" fill="#9b2226"/>
+        <path d="M -3.5 13 Q 0 10.5 3.5 13 Q 0 16.5 -3.5 13 Z" fill="#f28482"/>
+      </g>
+      <g id="mouth-smiling" transform="translate(0, -138)">
+        <path d="M -6 8 Q 0 14 6 8" stroke="#9b2226" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      </g>
+    </defs>
+
+    <ellipse cx="410" cy="466" rx="295" ry="16" fill="rgba(5,8,20,.25)"/>
+
+    <!-- Bục đứng hợp xướng bằng gỗ 2 tầng -->
+    <g>
+      <rect x="210" y="388" width="400" height="24" rx="4" fill="#8d5524"/>
+      <rect x="206" y="382" width="408" height="8" rx="3" fill="#a46134"/>
+      <rect x="135" y="438" width="550" height="26" rx="5" fill="#7c4722"/>
+      <rect x="130" y="432" width="560" height="9" rx="3" fill="#b06a3b"/>
+      <line x1="150" y1="451" x2="670" y2="451" stroke="#ffb703" stroke-width="2.5" stroke-dasharray="14 8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Hàng sau: kèn Trumpet và đàn Violin -->
+    <g transform="translate(312, 383) scale(0.95)">
+      <g class="elf-sway-4" style="--tunic:#e63946; --collar:#2d6a4f; --shoe:#e63946; --hair:#5c3514;">
+        <use href="#elf-body-base"/>
+        <circle cx="0" cy="-128" r="3.5" fill="#9b2226"/>
+        <g>
+          <path d="M -22 -104 C -36 -108, -38 -120, -24 -124 L -18 -114 C -26 -112, -26 -108, -16 -105 Z" fill="#e63946"/>
+          <path d="M 20 -104 C 12 -118, 2 -124, -10 -124 L -10 -114 C -2 -114, 6 -108, 12 -98 Z" fill="#e63946"/>
+          <g transform="translate(-4, -126) rotate(-22)">
+            <polygon points="6,-2 0,-4 0,4 6,2" fill="#d97706"/>
+            <rect x="-36" y="-2.5" width="38" height="5" rx="2" fill="#ffb703"/>
+            <rect x="-24" y="2" width="16" height="7" rx="3.5" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+            <line x1="-19" y1="-6" x2="-19" y2="2" stroke="#ffd166" stroke-width="2"/>
+            <line x1="-15" y1="-6" x2="-15" y2="2" stroke="#ffd166" stroke-width="2"/>
+            <line x1="-11" y1="-6" x2="-11" y2="2" stroke="#ffd166" stroke-width="2"/>
+            <path d="M -34 -2.5 L -52 -12 L -52 12 L -34 2.5 Z" fill="#ffb703"/>
+            <ellipse cx="-52" cy="0" rx="2.5" ry="12" fill="#d97706"/>
+          </g>
+          <circle cx="-14" cy="-120" r="5" fill="#fbd3b4"/>
+          <circle cx="-24" cy="-116" r="5" fill="#fbd3b4"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(508, 383) scale(0.95)">
+      <g class="elf-sway-5" style="--tunic:#2d6a4f; --collar:#ffb703; --shoe:#2d6a4f; --hair:#d97706;">
+        <use href="#elf-body-base"/>
+        <use href="#mouth-smiling"/>
+        <g>
+          <path d="M 24 -104 C 38 -106, 44 -116, 32 -122 L 26 -112 C 32 -110, 30 -106, 18 -104 Z" fill="#2d6a4f"/>
+          <circle cx="31" cy="-117" r="5" fill="#fbd3b4"/>
+          <g transform="translate(8, -110) rotate(-18)">
+            <rect x="14" y="-2.5" width="24" height="5" rx="1.5" fill="#5c3514"/>
+            <circle cx="39" cy="0" r="3.5" fill="#7c4722"/>
+            <ellipse cx="-8" cy="0" rx="11" ry="9.5" fill="#b06a3b"/>
+            <ellipse cx="7" cy="0" rx="9.5" ry="8" fill="#b06a3b"/>
+            <rect x="-4" y="-6" width="9" height="12" fill="#b06a3b"/>
+            <ellipse cx="-13" cy="3" rx="5" ry="3.5" fill="#1e293b"/>
+            <line x1="-12" y1="-1" x2="36" y2="-1" stroke="#fef3c7" stroke-width="0.9"/>
+            <line x1="-12" y1="1" x2="36" y2="1" stroke="#fef3c7" stroke-width="0.9"/>
+          </g>
+          <g class="violin-bow">
+            <path d="M -24 -104 C -36 -94, -32 -80, -18 -78 L -14 -88 C -22 -89, -24 -96, -16 -100 Z" fill="#2d6a4f"/>
+            <line x1="-26" y1="-74" x2="18" y2="-122" stroke="#7c4722" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="-24" y1="-76" x2="16" y2="-120" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="-17" cy="-83" r="5.2" fill="#fbd3b4"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Hàng trước: hát hợp xướng, rung chuông tay, vỗ trống lục lạc -->
+    <g transform="translate(215, 433)">
+      <g class="elf-sway-1" style="--tunic:#2d6a4f; --collar:#e63946; --shoe:#2d6a4f; --hair:#8d5524;">
+        <use href="#elf-body-base"/>
+        <use href="#mouth-singing"/>
+        <g class="songbook-sway">
+          <path d="M -26 -105 C -38 -94, -36 -78, -22 -74 L -16 -84 C -24 -86, -24 -94, -18 -99 Z" fill="#2d6a4f"/>
+          <path d="M 26 -105 C 38 -94, 36 -78, 22 -74 L 16 -84 C 24 -86, 24 -94, 18 -99 Z" fill="#2d6a4f"/>
+          <g transform="translate(0, -82)">
+            <path d="M -26 -14 L 0 -10 L 26 -14 L 28 14 L 0 18 L -28 14 Z" fill="#e63946"/>
+            <path d="M -23 -11 L 0 -7 L 23 -11 L 24 11 L 0 15 L -24 11 Z" fill="#ffffff"/>
+            <line x1="0" y1="-10" x2="0" y2="18" stroke="#cbd5e1" stroke-width="1.8"/>
+            <circle cx="0" cy="15" r="2.5" fill="#e63946"/>
+            <path d="M 0 15 L -6 18 L -3 12 Z" fill="#2d6a4f"/>
+            <path d="M 0 15 L 6 18 L 3 12 Z" fill="#2d6a4f"/>
+          </g>
+          <circle cx="-23" cy="-78" r="5.5" fill="#fbd3b4"/>
+          <circle cx="23" cy="-78" r="5.5" fill="#fbd3b4"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(410, 434) scale(1.04)">
+      <g class="elf-sway-2" style="--tunic:#e63946; --collar:#ffb703; --shoe:#e63946; --hair:#5c3514;">
+        <use href="#elf-body-base"/>
+        <use href="#mouth-singing"/>
+        <g class="handbell-ring-l">
+          <path d="M -24 -105 C -38 -98, -40 -84, -28 -80 L -22 -89 C -29 -91, -28 -97, -18 -100 Z" fill="#e63946"/>
+          <g transform="translate(-28, -86)">
+            <rect x="-2" y="-12" width="4" height="10" rx="1.5" fill="#5c3514"/>
+            <path d="M -6 -2 C -6 -7, 6 -7, 6 -2 L 10 9 L -10 9 Z" fill="#ffb703"/>
+            <circle cx="0" cy="10" r="2.5" fill="#d97706"/>
+            <circle cx="0" cy="-4" r="2.2" fill="#2d6a4f"/>
+          </g>
+          <circle cx="-27" cy="-84" r="5.2" fill="#fbd3b4"/>
+        </g>
+        <g class="handbell-ring-r">
+          <path d="M 24 -105 C 38 -98, 40 -84, 28 -80 L 22 -89 C 29 -91, 28 -97, 18 -100 Z" fill="#e63946"/>
+          <g transform="translate(28, -86)">
+            <rect x="-2" y="-12" width="4" height="10" rx="1.5" fill="#5c3514"/>
+            <path d="M -6 -2 C -6 -7, 6 -7, 6 -2 L 10 9 L -10 9 Z" fill="#ffb703"/>
+            <circle cx="0" cy="10" r="2.5" fill="#d97706"/>
+            <circle cx="0" cy="-4" r="2.2" fill="#2d6a4f"/>
+          </g>
+          <circle cx="27" cy="-84" r="5.2" fill="#fbd3b4"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(605, 433)">
+      <g class="elf-sway-3" style="--tunic:#2d6a4f; --collar:#e63946; --shoe:#2d6a4f; --hair:#b06a3b;">
+        <use href="#elf-body-base"/>
+        <use href="#mouth-singing"/>
+        <g class="tambourine-tap">
+          <path d="M 25 -105 C 38 -96, 38 -82, 26 -78 L 20 -88 C 27 -90, 27 -96, 18 -100 Z" fill="#2d6a4f"/>
+          <g transform="translate(14, -84)">
+            <circle cx="0" cy="0" r="19" fill="#8d5524"/>
+            <circle cx="0" cy="0" r="14.5" fill="#fef3c7"/>
+            <polygon points="0,-7 2,-2 7,-2 3,1 4,6 0,3 -4,6 -3,1 -7,-2 -2,-2" fill="#e63946"/>
+            <circle cx="0" cy="-18" r="2.8" fill="#ffb703"/>
+            <circle cx="15.5" cy="-9" r="2.8" fill="#ffb703"/>
+            <circle cx="15.5" cy="9" r="2.8" fill="#ffb703"/>
+            <circle cx="0" cy="18" r="2.8" fill="#ffb703"/>
+            <circle cx="-15.5" cy="9" r="2.8" fill="#ffb703"/>
+            <circle cx="-15.5" cy="-9" r="2.8" fill="#ffb703"/>
+          </g>
+          <path d="M -24 -104 C -30 -90, -18 -78, 2 -82 L 2 -91 C -10 -89, -18 -94, -16 -101 Z" fill="#2d6a4f"/>
+          <circle cx="24" cy="-82" r="5" fill="#fbd3b4"/>
+          <circle cx="4" cy="-86" r="5.2" fill="#fbd3b4"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Nốt nhạc bay bổng. Đã sửa: nhóm ngoài giữ vị trí translate, nhóm trong mới chạy animation
+         (trước đây animation transform ghi đè translate khiến các nốt nhạc bị bật về góc 0,0) -->
+    <g transform="translate(255, 165)"><g class="note-float-1">
+      <ellipse cx="0" cy="14" rx="7" ry="5" transform="rotate(-20 0 14)" fill="#ffb703"/>
+      <path d="M 5 12 L 5 -12 C 13 -10, 17 -4, 15 3" stroke="#ffb703" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </g></g>
+    <g transform="translate(405, 130)"><g class="note-float-2">
+      <ellipse cx="-10" cy="16" rx="7" ry="5" transform="rotate(-20 -10 16)" fill="#e63946"/>
+      <ellipse cx="12" cy="12" rx="7" ry="5" transform="rotate(-20 12 12)" fill="#e63946"/>
+      <path d="M -5 14 L -5 -10 L 17 -14 L 17 10" stroke="#e63946" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+      <line x1="-5" y1="-3" x2="17" y2="-7" stroke="#e63946" stroke-width="3"/>
+    </g></g>
+    <g transform="translate(565, 168)"><g class="note-float-3">
+      <ellipse cx="0" cy="14" rx="7" ry="5" transform="rotate(-20 0 14)" fill="#2d6a4f"/>
+      <path d="M 5 12 L 5 -12 C 13 -10, 17 -4, 15 3" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </g></g>
+    <polygon class="note-float-2" points="325,148 327,154 333,156 327,158 325,164 323,158 317,156 323,154" fill="#ffb703"/>
+    <polygon class="note-float-1" points="495,146 497,152 503,154 497,156 495,162 493,156 487,154 493,152" fill="#ffb703"/>
   </g>
+  <g id="deer">
+    <g id="standing-reindeer">
+      <ellipse cx="305" cy="436" rx="135" ry="13" fill="rgba(5,8,20,.3)"/>
+
+      <!-- Cặp chân phía xa -->
+      <g>
+        <path d="M 222 296 L 214 358 L 216 422 L 230 422 L 232 360 L 244 298 Z" fill="#7c4722"/>
+        <path d="M 215 416 L 231 416 L 234 430 L 214 430 Z" fill="#291d18"/>
+      </g>
+      <g>
+        <path d="M 342 296 L 338 358 L 338 422 L 352 422 L 354 358 L 362 298 Z" fill="#7c4722"/>
+        <path d="M 337 416 L 353 416 L 356 430 L 336 430 Z" fill="#291d18"/>
+      </g>
+
+      <!-- Đuôi -->
+      <g class="reindeer-tail">
+        <path d="M 205 262 Q 184 252 188 238 Q 202 242 210 256 Z" fill="#a46134"/>
+        <path d="M 203 261 Q 188 254 190 243 Q 199 246 206 257 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Thân và cổ -->
+      <g>
+        <path d="M 204 274 C 202 252, 224 246, 265 246 L 334 244 L 354 176 L 386 182 L 378 264 C 376 296, 352 312, 312 312 L 246 312 C 216 312, 205 296, 204 274 Z" fill="#a46134"/>
+        <path d="M 234 296 C 265 300, 315 300, 346 292 C 366 286, 376 270, 378 250 L 382 220 C 370 256, 344 282, 305 286 C 272 288, 250 288, 234 296 Z" fill="#e6ccb2"/>
+        <path d="M 380 212 Q 392 224 384 236 Q 391 246 380 258 L 372 248 Z" fill="#f5ebe0"/>
+      </g>
+
+      <!-- Cặp chân phía gần -->
+      <g>
+        <path d="M 236 294 L 225 358 L 228 426 L 244 426 L 245 360 L 262 296 Z" fill="#9c5a2c"/>
+        <path d="M 227 420 L 245 420 L 248 435 L 226 435 Z" fill="#1c1411"/>
+      </g>
+      <g>
+        <path d="M 352 294 L 350 360 L 350 426 L 366 426 L 367 360 L 374 294 Z" fill="#9c5a2c"/>
+        <path d="M 349 420 L 367 420 L 370 435 L 348 435 Z" fill="#1c1411"/>
+      </g>
+
+      <!-- Đai cổ đỏ và lục lạc vàng -->
+      <g>
+        <path d="M 346 218 L 385 234 L 381 246 L 342 230 Z" fill="#e63946"/>
+        <path d="M 345 224 L 383 240" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 3"/>
+        <g class="collar-bell">
+          <circle cx="381" cy="249" r="7.5" fill="#ffb703"/>
+          <circle cx="379" cy="247" r="2.2" fill="#fff3b0"/>
+          <line x1="376" y1="252" x2="386" y2="252" stroke="#9c6615" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- ĐẦU (đã sửa): nhóm ngoài chỉ định vị tại (374,174), nhóm trong gật gù quanh khớp cổ -->
+      <g transform="translate(374, 174)">
+        <g class="reindeer-head-idle">
+          <g stroke="#cfa378" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M -8 -16 C -14 -42, -8 -68, 4 -84"/>
+            <path d="M -10 -38 C -2 -44, 10 -44, 16 -38"/>
+            <path d="M -10 -56 C -22 -62, -28 -72, -26 -82"/>
+            <path d="M -4 -70 C 4 -76, 12 -74, 18 -68"/>
+          </g>
+          <g stroke="#e6ccb2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M 0 -16 C -4 -44, 4 -72, 18 -88"/>
+            <path d="M -1 -38 C 10 -45, 22 -44, 28 -36"/>
+            <path d="M 0 -58 C -14 -64, -20 -75, -18 -86"/>
+            <path d="M 8 -74 C 18 -80, 26 -78, 32 -70"/>
+          </g>
+          <g class="reindeer-ear">
+            <ellipse cx="-16" cy="-14" rx="13" ry="6" transform="rotate(-24 -16 -14)" fill="#8c5027"/>
+            <ellipse cx="-16" cy="-14" rx="8" ry="3" transform="rotate(-24 -16 -14)" fill="#e6ccb2"/>
+          </g>
+          <path d="M -20 -12 C -20 -26, 4 -28, 16 -18 L 44 -8 C 52 -4, 51 10, 40 13 L 10 16 C -8 17, -20 6, -20 -12 Z" fill="#b06a3b"/>
+          <path d="M 22 -2 L 44 -6 C 51 -3, 50 10, 40 13 L 16 15 C 16 6, 18 1, 22 -2 Z" fill="#e6ccb2"/>
+          <path d="M 32 7 Q 40 9 46 5" stroke="#7c4722" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="8" cy="-8" r="4.2" fill="#1e293b"/>
+          <circle cx="6.8" cy="-9.5" r="1.5" fill="#ffffff"/>
+          <ellipse cx="14" cy="3" rx="5" ry="3" fill="#f28482" opacity="0.55"/>
+          <circle cx="48" cy="-1" r="7.5" fill="#ef233c"/>
+          <circle cx="45.8" cy="-3.2" r="2.4" fill="#ffccd5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="snowman"><g class="snow-hop" id="snowHop">
+    <g id="paper-snowman">
+      <ellipse cx="230" cy="520" rx="82" ry="12" fill="rgba(140,165,200,.22)"/>
+
+      <!-- Khối tuyết đáy -->
+      <ellipse cx="230" cy="450" rx="76" ry="68" fill="#ffffff"/>
+      <path d="M 230 382 A 76 68 0 0 1 230 518 A 56 68 0 0 0 230 382 Z" fill="#e6eef4"/>
+      <circle cx="230" cy="434" r="5.5" fill="#2b3440"/>
+
+      <!-- Thân trên (lắc nhẹ quanh khớp eo) -->
+      <g class="snowman-upper">
+        <g class="twig-left">
+          <path d="M 186 324 L 122 288 L 116 294 L 182 332 Z" fill="#5c3d28"/>
+          <path d="M 136 297 L 118 274 L 112 278 L 130 301 Z" fill="#4a3020"/>
+          <path d="M 144 307 L 124 316 L 127 322 L 148 312 Z" fill="#4a3020"/>
+        </g>
+        <g class="twig-right">
+          <path d="M 274 324 L 338 292 L 343 298 L 278 332 Z" fill="#4a3020"/>
+          <path d="M 324 300 L 342 278 L 348 282 L 330 304 Z" fill="#3b2518"/>
+          <path d="M 316 310 L 336 320 L 333 326 L 312 315 Z" fill="#3b2518"/>
+        </g>
+
+        <!-- Khối tuyết giữa (ngực) -->
+        <ellipse cx="230" cy="336" rx="58" ry="53" fill="#ffffff"/>
+        <path d="M 230 283 A 58 53 0 0 1 230 389 A 42 53 0 0 0 230 283 Z" fill="#e6eef4"/>
+        <circle cx="230" cy="328" r="5" fill="#2b3440"/>
+        <circle cx="230" cy="356" r="5.2" fill="#2b3440"/>
+
+        <!-- Đầu -->
+        <circle cx="230" cy="236" r="44" fill="#ffffff"/>
+        <path d="M 230 192 A 44 44 0 0 1 230 280 A 32 44 0 0 0 230 192 Z" fill="#e6eef4"/>
+        <circle cx="215" cy="226" r="5.5" fill="#1e293b"/>
+        <circle cx="213.5" cy="224" r="1.8" fill="#ffffff"/>
+        <circle cx="245" cy="226" r="5.5" fill="#1e293b"/>
+        <circle cx="243.5" cy="224" r="1.8" fill="#ffffff"/>
+        <ellipse cx="204" cy="240" rx="7.5" ry="4.5" fill="#f4978e" fill-opacity="0.65"/>
+        <ellipse cx="256" cy="240" rx="7.5" ry="4.5" fill="#f4978e" fill-opacity="0.65"/>
+        <g fill="#2b3440">
+          <circle cx="213" cy="251" r="2.6"/>
+          <circle cx="221" cy="256" r="2.8"/>
+          <circle cx="230" cy="258" r="3"/>
+          <circle cx="239" cy="256" r="2.8"/>
+          <circle cx="247" cy="251" r="2.6"/>
+        </g>
+        <path d="M 231 232 Q 237 237 231 243 L 194 239 Q 191 237.5 194 236 Z" fill="#f77f00"/>
+        <path d="M 232 237.5 L 231 243 L 194 239 Q 192.5 238.2 194 237.5 Z" fill="#d65a00"/>
+        <path d="M 222 234 L 222 240 M 212 235 L 212 240" stroke="#b84a00" stroke-width="1.3" stroke-linecap="round"/>
+
+        <!-- Khăn quàng cổ len đỏ -->
+        <g class="scarf-tail">
+          <path d="M 192 278 L 182 332 L 202 335 L 208 282 Z" fill="#c92a36"/>
+          <rect x="184" y="314" width="19" height="5" transform="rotate(8 184 314)" fill="#2d6a4f"/>
+          <path d="M 183 332 L 181 341 M 189 333 L 187 342 M 195 334 L 193 343 M 200 335 L 199 344" stroke="#c92a36" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 200 280 L 196 342 L 218 342 L 216 282 Z" fill="#e63946"/>
+          <rect x="197" y="320" width="20" height="5.5" fill="#40916c"/>
+          <rect x="196.5" y="330" width="21" height="4" fill="#ffb703"/>
+          <path d="M 198 342 L 198 351 M 204 342 L 204 352 M 210 342 L 210 352 M 216 342 L 216 351" stroke="#e63946" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <path d="M 186 266 Q 230 278 274 266 L 278 284 Q 230 296 182 284 Z" fill="#e63946"/>
+        <path d="M 230 272 Q 252 271 274 266 L 278 284 Q 254 289 230 290 Z" fill="#d62828"/>
+        <rect x="194" y="269" width="22" height="20" rx="7" fill="#ff595e"/>
+
+        <!-- Mũ chóp nồi đen có lá nhựa ruồi -->
+        <g transform="translate(230, 195) rotate(-6)">
+          <path d="M -30 0 L -25 -52 L 25 -52 L 30 0 Z" fill="#2b3440"/>
+          <path d="M 0 -52 L 25 -52 L 30 0 L 0 0 Z" fill="#1e252e"/>
+          <rect x="-29" y="-12" width="58" height="10" fill="#e63946"/>
+          <rect x="0" y="-12" width="29" height="10" fill="#c92a36"/>
+          <ellipse cx="0" cy="0" rx="48" ry="9" fill="#364150"/>
+          <g transform="translate(-26, -6)">
+            <path d="M 0 0 Q -12 -10 -22 -4 Q -16 4 -18 10 Q -8 6 0 0 Z" fill="#2d6a4f"/>
+            <path d="M 0 0 Q -6 -16 4 -22 Q 8 -12 14 -12 Q 6 -4 0 0 Z" fill="#40916c"/>
+            <circle cx="-2" cy="-2" r="3.5" fill="#e63946"/>
+            <circle cx="3" cy="1" r="3.2" fill="#d62828"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g></g>
 </svg>
 <canvas id="glowCv" class="layer" aria-hidden="true"></canvas>
 <svg class="layer" id="lStrands" aria-hidden="true">
@@ -1180,9 +1718,9 @@ body::after{
 (function(){
   var NS="http://www.w3.org/2000/svg";
   var layers=document.querySelectorAll("svg.layer");
-  var IDS=["stars","hillsBack","baubles","hillsFront","strands"],G={};
+  var IDS=["stars","hillsBack","baubles","hillsFront","gifts","strands"],G={};
   IDS.forEach(function(id){G[id]=document.getElementById(id)});
-  var treeEl=document.getElementById("tree"),towerEl=document.getElementById("tower"),elfEl=document.getElementById("elf"),barnEl=document.getElementById("barn");
+  var treeEl=document.getElementById("tree"),towerEl=document.getElementById("tower"),elfEl=document.getElementById("elf");
   var glowCv=document.getElementById("glowCv"),snowCv=document.getElementById("snowCv");
   var gctx=glowCv.getContext("2d"),sctx=snowCv.getContext("2d");
   var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1252,6 +1790,32 @@ body::after{
     bulbs.push({body:body,i1:i1,i2:i2,phase:phase});
     var rr=rot*Math.PI/180;
     glows.push({x:x-Math.sin(rr)*42*sc,y:y+Math.cos(rr)*42*sc,r:40*sc,d:+delay});
+  }
+
+  /* hộp quà nhỏ dưới gốc cây: thân hộp 2 mảng sáng/tối, ruy băng, nắp rộng hơn thân và chiếc nơ giấy */
+  var GIFT_PAL=[
+    ["#e63946","#c92a36","#ffd166","#e0a82e"],   /* đỏ - ruy băng vàng */
+    ["#2d6a4f","#245740","#ffb703","#e09f00"],   /* xanh thông - ruy băng vàng đậm */
+    ["#3a86ff","#2b6bd0","#ffffff","#dfe7f1"],   /* xanh dương - ruy băng trắng */
+    ["#8b6bff","#6f52e0","#ff9ecf","#e07fb2"],   /* tím - ruy băng hồng */
+    ["#ffb703","#e09f00","#e63946","#c92a36"],   /* vàng - ruy băng đỏ */
+    ["#ff6fb5","#e0559a","#ffffff","#e6ecf2"]    /* hồng - ruy băng trắng */
+  ];
+  function makeGift(parent,x,y,w,h,pal,rot){
+    var c=GIFT_PAL[pal],g=el("g",{transform:"translate("+x+","+y+")"+(rot?" rotate("+rot+")":"")},parent);
+    var lh=h*.24,bh=h-lh,hw=w/2,rw=w*.2,bw=w*.34;
+    el("ellipse",{cx:0,cy:0,rx:hw*1.2,ry:Math.max(2,h*.1),fill:"rgba(5,8,20,.3)"},g);
+    el("rect",{x:-hw,y:-bh,width:w,height:bh,rx:w*.04,fill:c[0]},g);
+    el("rect",{x:0,y:-bh,width:hw,height:bh,rx:w*.03,fill:c[1]},g);
+    el("rect",{x:-rw/2,y:-bh,width:rw,height:bh,fill:c[2]},g);
+    el("rect",{x:0,y:-bh,width:rw/2,height:bh,fill:c[3]},g);
+    el("rect",{x:-hw-w*.06,y:-h,width:w*1.12,height:lh,rx:w*.05,fill:mix(c[0],.2)},g);
+    el("rect",{x:0,y:-h,width:hw+w*.06,height:lh,rx:w*.04,fill:c[0]},g);
+    el("rect",{x:-rw/2,y:-h,width:rw,height:lh,fill:c[2]},g);
+    el("rect",{x:0,y:-h,width:rw/2,height:lh,fill:c[3]},g);
+    el("path",{d:"M0 "+(-h)+" C "+(-bw)+" "+(-h-bw*1.05)+" "+(-bw*1.45)+" "+(-h-bw*.25)+" "+(-bw*.7)+" "+(-h+1)+" C "+(-bw*.35)+" "+(-h+bw*.2)+" "+(-bw*.1)+" "+(-h+bw*.1)+" 0 "+(-h)+" Z",fill:c[2]},g);
+    el("path",{d:"M0 "+(-h)+" C "+bw+" "+(-h-bw*1.05)+" "+(bw*1.45)+" "+(-h-bw*.25)+" "+(bw*.7)+" "+(-h+1)+" C "+(bw*.35)+" "+(-h+bw*.2)+" "+(bw*.1)+" "+(-h+bw*.1)+" 0 "+(-h)+" Z",fill:c[3]},g);
+    el("circle",{cx:0,cy:-h,r:Math.max(1.6,w*.07),fill:c[3]},g);
   }
 
   /* quả cầu giấy trên cây */
@@ -1389,16 +1953,57 @@ body::after{
     towerEl.setAttribute("transform","translate("+tcx+","+G0+") scale("+ts+") translate(-240,-562)");
     function tp(x,y){return {x:tcx+(x-240)*ts,y:G0+(y-562)*ts};}
 
+    /* nhà chuồng + tuần lộc đứng cạnh chuồng, nằm sau cây; chỉ hiện khi bên trái cây còn đủ chỗ */
+    var lBarn=document.getElementById("lBarn"),lBarnFx=document.getElementById("lBarnFx"),deerEl=document.getElementById("deer");
+    var xL=cx-168*s-12;                                   /* mép trái của tầng cây dưới cùng */
+    var bsAll=Math.min((xL-6)/571,H*.42/400);             /* 571 = bề rộng nhà (426) + khe hở (20) + bề rộng tuần lộc (125) */
+    var withDeer=bsAll*425>=150;
+    var bs=withDeer?bsAll:Math.min(xL/425,H*.42/400);
+    var showBarn=bs*425>=150;
+    lBarn.style.display=lBarnFx.style.display=showBarn?"":"none";
+    deerEl.style.display="none";
+    if(showBarn){
+      var x0=withDeer?Math.max(6,(xL-571*bs)/2):0;        /* cả nhóm (nhà + tuần lộc) căn giữa vùng trống bên trái */
+      var Xc=withDeer?x0+213*bs:Math.max(bs*213+6,xL/2),gb=-1e9;
+      var bxA=withDeer?x0:Xc-213*bs,bxB=withDeer?x0+571*bs:Xc+213*bs;
+      for(var bx=bxA;bx<=bxB;bx+=20)gb=Math.max(gb,fhill(bx));   /* đặt đáy theo điểm đồi thấp nhất để không bị lơ lửng */
+      var btr="translate("+Xc+","+(gb+6*bs)+") scale("+bs+") translate(-340,-440)";
+      document.getElementById("barn").setAttribute("transform",btr);
+      document.getElementById("barnFx").setAttribute("transform",btr);
+      if(withDeer){
+        var rs=bs*.5,dLx=x0+(426+20)*bs,dBase=Math.min(gb+6*bs+26*rs,H-4);   /* đứng trên tuyết phía trước nhà, thấp hơn chân tường một chút */
+        deerEl.style.display="";
+        deerEl.setAttribute("transform","translate("+(dLx-184*rs)+","+dBase+") scale("+rs+") translate(0,-435)");
+      }
+    }
+
     /* chú lùn đứng dưới chân cây, bên trái gốc */
     var es=Math.min(H*.24/432,.36*s)*.8;
-    elfEl.setAttribute("transform","translate("+Math.max(cx-108*s,90*es+8)+","+ty(556)+") scale("+es+") translate(-230,-523)");
+    var elfX=Math.max(cx-108*s,90*es+8),elfY=ty(556);
+    elfEl.setAttribute("transform","translate("+elfX+","+elfY+") scale("+es+") translate(-230,-523)");
 
-    /* nhà chuồng tuần lộc bên phải: nằm giữa cây thông và tháp chuông nếu đủ chỗ,
-       màn hình hẹp thì đứng phía trước chân tháp, sát mép phải */
-    var gapL=cx+170*s+10,gapR=tcx-98*ts-10,gap=gapR-gapL,bs,bx;
-    if(gap>=190){bs=Math.min(gap/440,H*.36/402);bx=(gapL+gapR)/2;}
-    else{bs=Math.min(W*.4/440,H*.27/402);bx=W-222*bs-6;}
-    barnEl.setAttribute("transform","translate("+bx+","+(fhill(bx)+8*bs)+") scale("+bs+") translate(-340,-440)");
+    /* hộp quà nhỏ dưới gốc cây: cụm lớn bên phải gốc (có hộp xếp chồng), vài hộp lẻ phía trước; chú lùn đứng bên trái nên để trống */
+    var gs=Math.min(s,(W/2-8)/160),gb=Math.min(ty(562),H-6-9*gs);
+    [[58,0,48,40,0,0],[52,-40,30,26,2,7],[108,4,38,32,1,-3],[142,3,22,20,3,8],[-34,6,28,24,4,3],[14,9,26,22,5,-4]].forEach(function(q){
+      makeGift(G.gifts,cx+q[0]*gs,gb+q[1]*gs,q[2]*gs,q[3]*gs,q[4],q[5]);
+    });
+
+    /* dàn đồng ca dưới gốc cây (chỉ hiện sau khi bấm vào chú lùn): căn giữa gốc cây, đứng phía sau các hộp quà */
+    var cs=Math.min(.536*s,(W-16)/560,H*.42/341);
+    document.getElementById("choir").setAttribute("transform","translate("+cx+","+(gb+2*gs)+") scale("+cs+") translate(-410,-464)");
+
+    /* người tuyết đứng cạnh tháp chuông (phía bên trái tháp), cách tháp một khoảng vừa đủ */
+    var snowEl=document.getElementById("snowman");
+    var snR=tcx-132*ts-12,snL=cx+168*s+8;                  /* giới hạn phải (bụi cây chân tháp) và trái (mép cây) */
+    var ss=Math.min(H*.24/375,(snR-snL)/316);
+    var showSnow=ss*236>=50;
+    snowEl.style.display=showSnow?"":"none";
+    var snowInfo=null;
+    if(showSnow){
+      var snGap=80*ss,snX=Math.max(snR-snGap-118*ss,snL+118*ss),snY=fhill(snX)+14*ss;
+      snowEl.setAttribute("transform","translate("+snX+","+snY+") scale("+ss+") translate(-230,-518)");
+      snowInfo={x:snX,y:snY,s:ss};
+    }
 
     /* sao giấy */
     var i;
@@ -1476,6 +2081,8 @@ body::after{
 
     gv=setView(glowCv,W,H);sv=setView(snowCv,W,H);
     dirty=true;
+    window.__scene={elfX:elfX,elfY:elfY,es:es,vx:gv.ox,vy:gv.oy,vk:gv.k,snow:snowInfo};   /* để phần giao diện của chú lùn định vị nút bấm và bong bóng */
+    window.dispatchEvent(new Event("scene-built"));
   }
 
   function paint(){
@@ -1499,6 +2106,26 @@ body::after{
   });
 })();
 </script>
+
+<button id="elfBtn" type="button" aria-label="Bấm vào chú lùn để nghe hát"></button>
+<div id="elfBubble" role="status" aria-live="polite"><span>Tôi có&nbsp;thể hát cho bạn&nbsp;nghe!</span></div>
+<div id="curtain" aria-hidden="true"><div class="cp cl"></div><div class="cp cr"></div><div class="cvalance"></div><div class="cwait">Chờ&nbsp;một&nbsp;chút</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="mail-candy" width="24" height="24" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="24" height="24" fill="#ffffff"/>
+    <rect x="0" y="0" width="8" height="24" fill="#e63946"/>
+    <rect x="14" y="0" width="5" height="24" fill="#2d6a4f"/>
+  </pattern>
+</defs></svg>
+<button id="snowBtn" type="button" aria-label="Bấm vào người tuyết để nhận thư"></button>
+<div id="snowBubble" role="status" aria-live="polite"><span>Bạn có&nbsp;thư gửi&nbsp;đến</span></div>
+<div id="mailLayer"></div>
+<div id="letterModal" role="dialog" aria-modal="true" aria-label="Lá thư">
+  <div class="lmBack" id="lmBack"></div>
+  <div class="lmStage" id="lmStage"></div>
+  <button type="button" class="lmClose" id="lmClose">Đóng thư</button>
+</div>
 
 <div id="intro">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1807,6 +2434,253 @@ body::after{
     });
     obs.observe(b,{attributes:true,attributeFilter:["class"]});
   }
+})();
+</script>
+<script>
+/* Chú lùn: bong bóng thoại → nhảy nhẹ → bấm vào → màn cánh gà khép lại → mở ra, dàn đồng ca xuất hiện dưới cây thông */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var btn=$("elfBtn"),bubble=$("elfBubble"),curtain=$("curtain"),elf=$("elf"),hop=$("elfHop"),choir=$("choir");
+  var info=window.__scene||null,active=false,used=false;
+
+  function place(){
+    if(!info||!active)return;
+    var es=info.es,ex=info.elfX,ey=info.elfY,k=info.vk;
+    function px(x,y){return {x:info.vx+x*k,y:info.vy+y*k};}
+    /* khung bao của chú lùn trong toạ độ hình vẽ: x 142..322, y 80..525 */
+    var L=px(ex+(142-230)*es,ey+(80-523)*es),R=px(ex+(322-230)*es,ey+(525-523)*es);
+    btn.style.left=L.x+"px";btn.style.top=L.y+"px";btn.style.width=(R.x-L.x)+"px";btn.style.height=(R.y-L.y)+"px";
+    var cxp=(L.x+R.x)/2,bw=bubble.offsetWidth,bh=bubble.offsetHeight;
+    var left=Math.max(8,Math.min(window.innerWidth-bw-8,cxp-bw/2));
+    bubble.style.left=left+"px";
+    bubble.style.top=Math.max(6,L.y-bh-20)+"px";   /* chừa chỗ cho chú lùn nhảy lên */
+    bubble.style.setProperty("--tail",Math.max(14,Math.min(bw-14,cxp-left))+"px");
+  }
+  window.addEventListener("scene-built",function(){info=window.__scene;place();});
+
+  function activate(){
+    if(used)return;
+    active=true;
+    btn.classList.add("on");
+    bubble.style.display="block";
+    place();
+    requestAnimationFrame(function(){bubble.classList.add("show");});
+    setTimeout(function(){if(!used)hop.classList.add("hop");},900);
+  }
+  function whenRevealed(fn){
+    var b=document.body;
+    if(!b.classList.contains("locked")){fn();return;}
+    var obs=new MutationObserver(function(){
+      if(!b.classList.contains("locked")){obs.disconnect();fn();}
+    });
+    obs.observe(b,{attributes:true,attributeFilter:["class"]});
+  }
+  /* chờ lời chúc (#clGreet) hiện rồi ẩn đi hẳn mới cho chú lùn lên tiếng */
+  function afterGreeting(fn){
+    var greet=$("clGreet"),seen=greet.classList.contains("show"),fired=false,obs;
+    function go(){
+      if(fired)return;fired=true;obs.disconnect();
+      setTimeout(fn,700);                              /* đợi lời chúc mờ hẳn */
+    }
+    obs=new MutationObserver(function(){
+      if(greet.classList.contains("show"))seen=true;
+      else if(seen)go();
+    });
+    obs.observe(greet,{attributes:true,attributeFilter:["class"]});
+    setTimeout(function(){if(!seen)go();},9000);      /* dự phòng nếu vì lý do nào đó lời chúc không hiện */
+  }
+  whenRevealed(function(){afterGreeting(activate);});
+
+  btn.addEventListener("click",function(){
+    if(used)return;used=true;
+    btn.classList.remove("on");
+    bubble.classList.remove("show");
+    hop.classList.remove("hop");
+    curtain.classList.add("run");
+    void curtain.offsetWidth;                         /* buộc trình duyệt ghi nhận vị trí ban đầu để chạy hiệu ứng */
+    curtain.classList.add("closed");                  /* màn cánh gà khép lại */
+    setTimeout(function(){
+      bubble.style.display="none";
+      elf.style.display="none";                       /* chú lùn nhập vào dàn đồng ca */
+      choir.style.display="";
+      void curtain.offsetWidth;
+      curtain.classList.remove("closed");             /* màn mở ra, lộ dàn đồng ca */
+    },2400);
+    setTimeout(function(){curtain.classList.remove("run");},2400+1900);
+  });
+  window.addEventListener("resize",function(){setTimeout(place,200);});
+})();
+</script>
+<script>
+/* Người tuyết: "Bạn có thư gửi đến" → nhảy nhẹ → bấm vào → 6 phong bì bay ra → bấm phong bì để mở thư → đóng thư thì phong bì biến mất */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var btn=$("snowBtn"),bubble=$("snowBubble"),hop=$("snowHop"),layer=$("mailLayer"),modal=$("letterModal"),stage=$("lmStage"),closeBtn=$("lmClose");
+  var info=window.__scene||null,active=false,spawned=false,busy=false,canClose=false,curMail=null,origin={x:0,y:0};
+
+  /* Nội dung 6 lá thư (hiện đang dùng chung một nội dung, có thể thay riêng từng lá ở đây) */
+  var LETTER={
+    date:"Ngày 24 tháng 12",to:"Gửi đến ai đó",sign:"Your friend",
+    lines:["Mùa Giáng sinh năm nay đã về thật gần,","cháu đã luôn chăm ngoan và giúp đỡ mọi người.","Đêm nay tuyết rơi trắng xóa ngoài hiên nhà,","cháu mong cỗ xe tuần lộc sẽ ghé thăm bình an.","Cháu không ước món quà nào quá lớn lao,","chỉ mong gia đình luôn mạnh khỏe, ấm áp","và tiếng chuông ngân vang khắp xóm nhỏ.","Cháu đã chuẩn bị sẵn bánh quy và sữa ấm!"]
+  };
+  var LETTERS=[LETTER,LETTER,LETTER,LETTER,LETTER,LETTER];
+
+  /* ---------- Hình vẽ phong bì và lá thư ---------- */
+  function envSVG(cls){
+    return '<svg viewBox="-215 -125 430 250" class="'+cls+'" aria-hidden="true">'+
+      '<rect x="-210" y="-118" width="420" height="236" rx="10" fill="url(#mail-candy)"/>'+
+      '<rect x="-198" y="-106" width="396" height="212" rx="6" fill="#d62828"/>'+
+      '<polygon points="-198,-106 -12,8 -198,106" fill="#c92a36"/>'+
+      '<polygon points="198,-106 12,8 198,106" fill="#b81d1d"/>'+
+      '<path d="M -198 106 L -14 -8 C -5 -14, 5 -14, 14 -8 L 198 106 Z" fill="#c4232d"/>'+
+      /* tem Bắc Cực */
+      '<g transform="translate(152,-62)"><rect x="-22" y="-26" width="44" height="52" rx="3" fill="#ffffff"/><rect x="-18" y="-22" width="36" height="44" fill="#2d6a4f"/>'+
+      '<g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-10.4" y1="-6" x2="10.4" y2="6"/><line x1="-10.4" y1="6" x2="10.4" y2="-6"/></g>'+
+      '<circle cx="0" cy="0" r="3.5" fill="#ffb703"/><circle cx="-22" cy="14" r="16" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.85"/>'+
+      '<line x1="-42" y1="10" x2="-12" y2="10" stroke="#fef3c7" stroke-width="1.4" opacity="0.85"/><line x1="-42" y1="16" x2="-12" y2="16" stroke="#fef3c7" stroke-width="1.4" opacity="0.85"/></g>'+
+      /* nhãn địa chỉ */
+      '<g transform="translate(-108,56)"><rect x="-70" y="-32" width="140" height="64" rx="5" fill="#fffdf7"/><rect x="-65" y="-27" width="130" height="54" rx="3" fill="none" stroke="#2d6a4f" stroke-width="1.4"/>'+
+      '<text x="-54" y="-9" fill="#e63946" font-size="11" font-weight="800" letter-spacing="0.8" font-family="system-ui,sans-serif">TO: SANTA CLAUS</text>'+
+      '<line x1="-54" y1="2" x2="52" y2="2" stroke="#cbd5e1" stroke-width="1.4"/>'+
+      '<text x="-54" y="17" fill="#2d6a4f" font-size="10" font-weight="700" letter-spacing="1.2" font-family="system-ui,sans-serif">NORTH POLE</text></g>'+
+      /* nắp phong bì + dấu sáp vàng (cùng lật lên khi mở thư) */
+      '<g class="env-flap"><path d="M -198 -106 L -14 14 C -5 20, 5 20, 14 14 L 198 -106 Z" fill="#e63946"/>'+
+      '<path d="M -182 -100 L -11 10 C -4 14, 4 14, 11 10 L 182 -100" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.85"/>'+
+      '<g transform="translate(0,12)"><polygon points="-24,12 -34,36 -22,30 -16,38 -10,14" fill="#2d6a4f"/><polygon points="24,12 34,36 22,30 16,38 10,14" fill="#1b4332"/>'+
+      '<circle cx="0" cy="0" r="24" fill="#f59e0b"/><circle cx="0" cy="0" r="18.5" fill="#ffb703" stroke="#d97706" stroke-width="2"/>'+
+      '<polygon points="0,-10 3,-3 10,-3 4.5,1.5 6.5,8.5 0,4.5 -6.5,8.5 -4.5,1.5 -10,-3 -3,-3" fill="#fef3c7"/></g></g>'+
+      '</svg>';
+  }
+  function letterSVG(L){
+    var ys=[-142,-108,-74,-40,22,56,90,124];
+    var rule=[-136,-102,-68,-34,28,62,96,130].map(function(y){return '<line x1="-136" y1="'+y+'" x2="136" y2="'+y+'"/>';}).join("");
+    var body=L.lines.map(function(t,i){return '<text x="-136" y="'+ys[i]+'" class="hw-b">'+t+'</text>';}).join("");
+    return '<svg viewBox="-200 -284 400 568" role="img" aria-label="Lá thư">'+
+      '<path d="M -186 -272 L 176 -268 L 190 -252 L 188 268 L -182 272 L -190 252 Z" fill="#d4bc8b"/>'+
+      '<path d="M -180 -266 L -42 -266 L -36 -260 L -30 -266 L 172 -264 L 184 -248 L 182 -48 L 176 -42 L 182 -36 L 180 260 L 46 262 L 40 256 L 34 262 L -178 264 L -184 62 L -178 56 L -184 50 Z" fill="#efe2c4"/>'+
+      '<circle cx="-135" cy="-218" r="48" fill="#dfc797" opacity="0.45"/><circle cx="138" cy="208" r="56" fill="#d9be89" opacity="0.4"/><ellipse cx="112" cy="-194" rx="40" ry="28" fill="#e2cc9e" opacity="0.45"/>'+
+      '<line x1="-182" y1="-4" x2="181" y2="-4" stroke="#cbb282" stroke-width="2" opacity="0.65"/><line x1="-182" y1="-2" x2="181" y2="-2" stroke="#faf3e3" stroke-width="1.5" opacity="0.8"/>'+
+      '<rect x="-158" y="-242" width="316" height="482" rx="4" fill="none" stroke="#b08d57" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.75"/>'+
+      '<g fill="none" stroke="#8c6239" stroke-width="2.2"><path d="M -150 -226 L -150 -234 L -142 -234"/><path d="M 150 -226 L 150 -234 L 142 -234"/><path d="M -150 224 L -150 232 L -142 232"/><path d="M 150 224 L 150 232 L 142 232"/></g>'+
+      '<g stroke="#cbb282" stroke-width="1.1" opacity="0.75">'+rule+'</g>'+
+      '<text x="136" y="-204" text-anchor="end" class="hw-d">'+L.date+'</text>'+
+      '<text x="-136" y="-172" class="hw-t">'+L.to+'</text>'+body+
+      '<text x="95" y="188" text-anchor="end" class="hw-t">'+L.sign+'</text>'+
+      '<path d="M 10 195 Q 54 191 98 195" stroke="#8c6239" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+      '<g transform="translate(-105 192)"><polygon points="-16,12 -24,38 -14,32 -8,40 -2,14" fill="#8c6239"/><polygon points="16,12 24,38 14,32 8,40 2,14" fill="#6f4c2b"/>'+
+      '<circle cx="0" cy="0" r="22" fill="#9b2226"/><circle cx="0" cy="0" r="16.5" fill="#b81d1d" stroke="#78171a" stroke-width="2"/>'+
+      '<circle cx="0" cy="0" r="6" fill="none" stroke="#e9c46a" stroke-width="1.8"/><circle cx="0" cy="0" r="2" fill="#e9c46a"/></g>'+
+      '</svg>';
+  }
+
+  /* ---------- Định vị nút bấm và bong bóng trên người tuyết ---------- */
+  function place(){
+    if(!info||!info.snow||!active||spawned)return;
+    var sn=info.snow,k=info.vk;
+    function px(x,y){return {x:info.vx+(sn.x+(x-230)*sn.s)*k,y:info.vy+(sn.y+(y-518)*sn.s)*k};}
+    var L=px(112,140),R=px(348,522);                      /* khung bao của người tuyết trong toạ độ hình vẽ */
+    btn.style.left=L.x+"px";btn.style.top=L.y+"px";btn.style.width=(R.x-L.x)+"px";btn.style.height=(R.y-L.y)+"px";
+    var cxp=(L.x+R.x)/2,bw=bubble.offsetWidth,bh=bubble.offsetHeight;
+    var left=Math.max(8,Math.min(window.innerWidth-bw-8,cxp-bw/2));
+    bubble.style.left=left+"px";
+    bubble.style.top=Math.max(6,L.y-bh-20)+"px";
+    bubble.style.setProperty("--tail",Math.max(14,Math.min(bw-14,cxp-left))+"px");
+    origin.x=cxp;origin.y=L.y+(R.y-L.y)*.22;               /* phong bì bay ra từ khoảng đầu người tuyết */
+  }
+  window.addEventListener("scene-built",function(){
+    info=window.__scene;
+    if(!info.snow){btn.classList.remove("on");bubble.style.display="none";hop.classList.remove("hop");return;}   /* không đủ chỗ cho người tuyết */
+    if(active&&!spawned){btn.classList.add("on");bubble.style.display="block";place();}
+  });
+
+  function activate(){
+    if(spawned||!info||!info.snow)return;
+    active=true;
+    btn.classList.add("on");
+    bubble.style.display="block";
+    place();
+    requestAnimationFrame(function(){bubble.classList.add("show");});
+    setTimeout(function(){if(!spawned)hop.classList.add("hop");},900);
+  }
+
+  /* chờ khung cảnh hiện ra và lời chúc kết thúc rồi mới lên tiếng */
+  function whenRevealed(fn){
+    var b=document.body;
+    if(!b.classList.contains("locked")){fn();return;}
+    var obs=new MutationObserver(function(){if(!b.classList.contains("locked")){obs.disconnect();fn();}});
+    obs.observe(b,{attributes:true,attributeFilter:["class"]});
+  }
+  function afterGreeting(fn){
+    var greet=$("clGreet"),seen=greet.classList.contains("show"),fired=false,obs;
+    function go(){if(fired)return;fired=true;obs.disconnect();setTimeout(fn,700);}
+    obs=new MutationObserver(function(){
+      if(greet.classList.contains("show"))seen=true;else if(seen)go();
+    });
+    obs.observe(greet,{attributes:true,attributeFilter:["class"]});
+    setTimeout(function(){if(!seen)go();},9000);
+  }
+  whenRevealed(function(){afterGreeting(function(){setTimeout(activate,1500);});});
+
+  /* ---------- Bấm vào người tuyết: 6 phong bì bay ra ---------- */
+  btn.addEventListener("click",function(){
+    if(spawned)return;
+    place();spawned=true;
+    btn.classList.remove("on");bubble.classList.remove("show");hop.classList.remove("hop");
+    setTimeout(function(){bubble.style.display="none";},450);
+    var T=[[.18,.30],[.33,.15],[.49,.27],[.64,.13],[.79,.24],[.90,.40]];
+    T.forEach(function(t,i){
+      var m=document.createElement("div");m.className="mail";
+      m.style.left=(t[0]*100)+"%";m.style.top=(t[1]*100)+"%";m.style.setProperty("--i",i);
+      var fly=document.createElement("div");fly.className="mail-fly";
+      fly.style.setProperty("--dx",(origin.x-t[0]*window.innerWidth)+"px");
+      fly.style.setProperty("--dy",(origin.y-t[1]*window.innerHeight)+"px");
+      fly.style.setProperty("--r0",(Math.random()*400-200).toFixed(0)+"deg");
+      fly.style.setProperty("--r1",((i%2?1:-1)*(6+Math.random()*8)).toFixed(1)+"deg");
+      var b=document.createElement("button");b.type="button";b.className="mail-in";
+      b.setAttribute("aria-label","Mở thư số "+(i+1));b.innerHTML=envSVG("mail-svg");
+      fly.appendChild(b);m.appendChild(fly);layer.appendChild(m);
+      b.addEventListener("click",function(){openLetter(i,m,b);});
+    });
+  });
+
+  /* ---------- Mở thư: phong bì bay vào giữa → nắp lật lên → lá thư trồi ra ---------- */
+  function openLetter(i,m,b){
+    if(busy)return;busy=true;canClose=false;curMail=m;
+    var src=b.getBoundingClientRect();
+    stage.innerHTML='<div class="lmEnv" id="lmEnv">'+envSVG("mail-svg")+'</div><div class="lmLetter" id="lmLetter">'+letterSVG(LETTERS[i])+'</div>';
+    modal.className="open";
+    m.style.visibility="hidden";
+    var env=$("lmEnv"),tg=env.getBoundingClientRect();
+    var dx=(src.left+src.width/2)-(tg.left+tg.width/2),dy=(src.top+src.height/2)-(tg.top+tg.height/2);
+    env.style.transition="none";
+    env.style.transform="translate("+dx+"px,"+dy+"px) scale("+(src.width/tg.width)+")";
+    void env.offsetWidth;
+    env.style.transition="";env.style.transform="none";   /* bay từ vị trí phong bì nhỏ vào giữa màn hình */
+    modal.classList.add("s1");
+    setTimeout(function(){modal.classList.add("s2");},850);   /* nắp phong bì lật lên */
+    setTimeout(function(){modal.classList.add("s3");},1550);  /* lá thư trồi ra, phong bì hạ xuống */
+    setTimeout(function(){
+      canClose=true;modal.classList.add("s4");
+      if(closeBtn.focus)closeBtn.focus({preventScroll:true});
+    },2600);
+  }
+
+  /* ---------- Đóng thư: phong bì đó biến mất ---------- */
+  function closeLetter(){
+    if(!canClose)return;canClose=false;
+    modal.classList.add("closing");
+    var m=curMail;
+    setTimeout(function(){
+      modal.className="";stage.innerHTML="";busy=false;
+      m.style.visibility="";m.classList.add("gone");
+      setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m);},650);
+    },550);
+  }
+  closeBtn.addEventListener("click",closeLetter);
+  $("lmBack").addEventListener("click",closeLetter);
+  stage.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lmLetter"))closeLetter();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLetter();});
+  window.addEventListener("resize",function(){setTimeout(place,200);});
 })();
 </script>
 </body>
